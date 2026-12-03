@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { Header } from '@/features/landing/components/Header';
 import { Footer } from '@/features/landing/components/Footer';
 import { Hero } from '@/features/landing/sections/Hero';
@@ -10,6 +11,22 @@ import { FinalCta } from '@/features/landing/sections/FinalCta';
 
 /** Landing pública — sem ofertas reais, checkout ou agendamento. */
 export function LandingPage() {
+  // Dispara a sequência de entrada de cada seção quando ela entra na viewport.
+  useEffect(() => {
+    const els = Array.from(document.querySelectorAll<HTMLElement>('.seq'));
+    const io = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add('in');
+            io.unobserve(e.target);
+          }
+        }),
+      { threshold: 0.12 },
+    );
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
   return (
     <div id="topo" className="lp relative bg-white">
       <Header />

@@ -36,10 +36,10 @@ function Eyebrow({ desktop = false }: { desktop?: boolean }) {
 
 export function HowItWorks() {
   return (
-    <section id={SECTIONS.howItWorks} aria-labelledby="how-title" className="relative bg-white">
+    <section id={SECTIONS.howItWorks} aria-labelledby="how-title" className="seq relative bg-white">
       {/* Desktop */}
       <div className="stage hidden dk:block" style={{ height: u(941 - Y) }}>
-        <img src={art} alt="" aria-hidden width={1672} height={841} loading="lazy" decoding="async" className="stage-art" style={{ top: u(100 - Y) }} />
+        <img src={art} alt="" aria-hidden width={2472} height={841} loading="lazy" decoding="async" className="stage-art" style={{ top: u(100 - Y) }} />
         <div style={at(78, 150 - Y)}><Eyebrow desktop /></div>
         <h2 id="how-title" className="font-extrabold whitespace-nowrap text-navy" style={{ ...at(76, 205 - Y), ...fs(94.5, 86), letterSpacing: '-0.02em' }}>
           É simples,<br /><span className="italic">rápido e <span className="tg" style={{ paddingRight: u(14) }}>seguro!</span></span>
@@ -53,9 +53,9 @@ export function HowItWorks() {
         ))}
         <ol>
           {STEPS.map((s, i) => (
-            <li key={s.title} className="soft absolute bg-white" style={{ ...at(s.x, 530 - Y, s.w, 192), borderRadius: u(26) }}>
+            <li key={s.title} className="soft fx-card absolute bg-white" style={{ ...at(s.x, 530 - Y, s.w, 192), borderRadius: u(26) }}>
               <span className="absolute flex items-center justify-center rounded-full bg-navy font-extrabold text-white" style={{ ...at(23, 20, 42, 42), ...fs(23) }}>{i + 1}</span>
-              <img src={s.icon} alt="" aria-hidden loading="lazy" decoding="async" style={at(s.ix, s.iy, s.iw, s.ih)} />
+              <img src={s.icon} alt="" aria-hidden loading="lazy" decoding="async" className="fx-icon absolute" style={at(s.ix, s.iy, s.iw, s.ih)} />
               <h3 className="absolute font-extrabold text-navy" style={{ ...at(25, 78), ...fs(30.5) }}>{s.title}</h3>
               <p className="absolute font-medium text-ink-muted" style={{ ...at(25, 122), ...fs(19.5, 25) }}>{s.text[0]}<br />{s.text[1]}</p>
             </li>
@@ -77,7 +77,7 @@ export function HowItWorks() {
 
       {/* Tablet / mobile */}
       <div className="relative overflow-hidden pb-24 pt-16 dk:hidden">
-        <div className="container-page">
+        <div className="mob container-page">
           <div className="grid items-center gap-8 md:grid-cols-2">
             <div>
               <Eyebrow />
@@ -89,9 +89,9 @@ export function HowItWorks() {
           </div>
           <ol className="mt-10 grid gap-4 sm:grid-cols-2">
             {STEPS.map((s, i) => (
-              <li key={s.title} className="soft relative flex min-h-[150px] flex-col justify-end overflow-visible rounded-[24px] bg-white p-5 pr-28">
+              <li key={s.title} className="soft fx-card relative flex min-h-[150px] flex-col justify-end overflow-visible rounded-[24px] bg-white p-5 pr-28">
                 <span className="absolute left-5 top-5 flex size-10 items-center justify-center rounded-full bg-navy text-lg font-extrabold text-white">{i + 1}</span>
-                <img src={s.icon} alt="" aria-hidden loading="lazy" decoding="async" className="absolute right-3 top-2 w-24" />
+                <img src={s.icon} alt="" aria-hidden loading="lazy" decoding="async" className="fx-icon absolute right-3 top-2 w-24" />
                 <h3 className="mt-14 text-2xl font-extrabold text-navy">{s.title}</h3>
                 <p className="mt-1 text-[15px] leading-snug font-medium text-ink-muted">{s.text.join(' ')}</p>
               </li>

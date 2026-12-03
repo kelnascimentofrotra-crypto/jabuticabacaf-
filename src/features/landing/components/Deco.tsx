@@ -3,8 +3,8 @@ import type { CSSProperties } from 'react';
 /** Traço curvo verde usado sob palavras de destaque nas referências. */
 export function Swoosh({ style, className = '' }: { style?: CSSProperties; className?: string }) {
   return (
-    <svg aria-hidden viewBox="0 0 300 30" preserveAspectRatio="none" className={`pointer-events-none ${className}`} style={style}>
-      <path d="M4 24C80 8 190 2 296 10" fill="none" stroke="url(#sw)" strokeWidth="7" strokeLinecap="round" />
+    <svg aria-hidden viewBox="0 0 300 30" preserveAspectRatio="none" className={`swoosh pointer-events-none ${className}`} style={style}>
+      <path pathLength={1} d="M4 24C80 8 190 2 296 10" fill="none" stroke="url(#sw)" strokeWidth="7" strokeLinecap="round" />
       <defs>
         <linearGradient id="sw" x1="0" x2="1">
           <stop offset="0" stopColor="#B7FF00" stopOpacity=".2" />

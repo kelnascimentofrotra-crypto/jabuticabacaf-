@@ -27,10 +27,10 @@ function Pill({ big = false }: { big?: boolean }) {
 export function Hero() {
   const desktop = useMediaQuery(DESKTOP_QUERY);
   return (
-    <section aria-labelledby="hero-title" className="relative bg-white">
+    <section aria-labelledby="hero-title" className="seq in relative bg-white">
       {/* Desktop */}
       <div className="stage hidden dk:block" style={{ height: u(941), marginTop: u(-105) }}>
-        <img src={art} alt="" aria-hidden width={1672} height={831} fetchPriority="high" decoding="async" className="stage-art" style={{ top: u(110) }} />
+        <img src={art} alt="" aria-hidden width={2472} height={831} fetchPriority="high" decoding="async" className="stage-art" style={{ top: u(110) }} />
         <div style={at(90, 183)}><Pill big /></div>
         <HeroTitleTag as={desktop ? 'h1' : 'p'} id={desktop ? 'hero-title' : undefined} className="font-extrabold whitespace-nowrap text-navy" style={{ ...at(98, 238), ...fs(99, 88), letterSpacing: '-0.02em' }}>
           Seu próximo<br />horário livre<br />
@@ -41,12 +41,12 @@ export function Hero() {
           Encontre serviços de beleza, bem-estar e muito mais com preços especiais, perto de você.
         </p>
         <SearchBarDesktop style={at(100, 637, 650, 72)} />
-        <OfferCard scale="var(--u)" className="absolute" style={{ ...at(1280, 392, 352, 362), transform: 'rotate(-5deg)' }} />
+        <OfferCard scale="var(--u)" className="float absolute" style={{ ...at(1280, 392, 352, 362), transform: 'rotate(-5deg)' }} />
       </div>
 
       {/* Tablet / mobile */}
       <div className="relative overflow-hidden pb-16 dk:hidden">
-        <div className="container-page grid items-center gap-10 pt-4 md:grid-cols-[1.1fr_.9fr]">
+        <div className="mob container-page grid items-center gap-10 pt-4 md:grid-cols-[1.1fr_.9fr]">
           <div>
             <div className="text-sm"><Pill /></div>
             <HeroTitleTag as={desktop ? 'p' : 'h1'} id={desktop ? undefined : 'hero-title'} className="mt-5 text-[2.9rem] leading-[.9] font-extrabold tracking-[-0.02em] text-navy sm:text-[4rem]">

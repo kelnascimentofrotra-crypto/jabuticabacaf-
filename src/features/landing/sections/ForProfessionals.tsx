@@ -24,11 +24,11 @@ const pale = 'color-mix(in srgb, #B7FF00 22%, white)';
 
 export function ForProfessionals() {
   return (
-    <section id={SECTIONS.professionals} aria-labelledby="pro-title" className="relative bg-white">
+    <section id={SECTIONS.professionals} aria-labelledby="pro-title" className="seq relative bg-white">
       {/* Desktop */}
       <div className="stage hidden dk:block" style={{ height: u(941) }}>
-        <img src={art} alt="" aria-hidden width={1672} height={941} loading="lazy" decoding="async" className="stage-art" style={{ top: 0 }} />
-        <Dashes style={at(600, 95, 120, 120)} />
+        <img src={art} alt="" aria-hidden width={2472} height={941} loading="lazy" decoding="async" className="stage-art" style={{ top: 0 }} />
+        <Dashes className="dashes" style={at(600, 95, 120, 120)} />
         <p className="flex items-center rounded-full font-semibold text-navy" style={{ ...at(70, 62, undefined, 50), ...fs(20.5), gap: u(16), paddingInline: `${u(24)} ${u(20)}`, background: pale }}>
           <Store style={{ width: u(30), height: u(30) }} /> Para profissionais e estabelecimentos
         </p>
@@ -48,13 +48,13 @@ export function ForProfessionals() {
             </li>
           ))}
         </ul>
-        <Link to={ROUTES.signupProfessional} className="flex items-center justify-center rounded-full bg-lime font-extrabold text-navy shadow-[0_14px_30px_-14px_rgb(143_212_0)] transition-transform hover:-translate-y-0.5" style={{ ...at(88, 640, 400, 75), ...fs(23.5), gap: u(16) }}>
+        <Link to={ROUTES.signupProfessional} className="fx fx-sheen flex items-center justify-center rounded-full bg-lime font-extrabold text-navy shadow-[0_14px_30px_-14px_rgb(143_212_0)]" style={{ ...at(88, 640, 400, 75), ...fs(23.5), gap: u(16) }}>
           <Briefcase style={{ width: u(30), height: u(30) }} /> Cadastrar meu negócio <ArrowRight style={{ width: u(26), height: u(26) }} />
         </Link>
         <p className="text-center font-medium text-ink-muted" style={{ ...at(40, 727, 496), ...fs(16.5) }}>
           Cadastro <span className="relative">gratuito<Swoosh className="absolute left-0" style={{ top: '100%', width: '100%', height: u(10) }} /></span>, comissão só sobre vendas concluídas.
         </p>
-        <DashboardCard scale="var(--u)" className="absolute" style={{ ...at(1220, 160, 378, 388), transform: 'rotate(4deg)' }} />
+        <DashboardCard scale="var(--u)" className="float absolute" style={{ ...at(1220, 160, 378, 388), transform: 'rotate(4deg)' }} />
         <ul className="absolute flex items-center bg-navy text-white" style={{ ...at(446, 764, 1134, 133), borderRadius: u(34), border: `${u(1.5)} solid rgb(255 255 255 / .12)` }}>
           {BAR.map(({ icon: Icon, text }, i) => (
             <li key={text[0]} className="relative flex h-full items-center" style={{ width: u(i === 2 ? 444 : 345), paddingLeft: u(i === 0 ? 45 : 50), gap: u(20) }}>
@@ -68,7 +68,7 @@ export function ForProfessionals() {
 
       {/* Tablet / mobile */}
       <div className="relative overflow-hidden pb-24 pt-16 dk:hidden">
-        <div className="container-page grid items-center gap-10 md:grid-cols-[1.1fr_.9fr]">
+        <div className="mob container-page grid items-center gap-10 md:grid-cols-[1.1fr_.9fr]">
           <div>
             <p className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold text-navy" style={{ background: pale }}><Store /> Para profissionais e estabelecimentos</p>
             <h2 className="mt-4 text-[2.5rem] leading-[1] font-extrabold tracking-[-0.02em] text-navy sm:text-5xl">Transforme horários ociosos em <span className="tg">mais faturamento</span>!</h2>
@@ -81,7 +81,7 @@ export function ForProfessionals() {
                 </li>
               ))}
             </ul>
-            <Link to={ROUTES.signupProfessional} className="mt-8 flex h-15 items-center justify-center gap-3 rounded-full bg-lime text-lg font-extrabold text-navy sm:inline-flex sm:px-9">
+            <Link to={ROUTES.signupProfessional} className="fx fx-sheen mt-8 flex h-15 items-center justify-center gap-3 rounded-full bg-lime text-lg font-extrabold text-navy sm:inline-flex sm:px-9">
               <Briefcase className="text-xl" /> Cadastrar meu negócio <ArrowRight />
             </Link>
             <p className="mt-3 text-center text-sm font-medium text-ink-muted sm:text-left">Cadastro gratuito, comissão só sobre vendas concluídas.</p>
@@ -92,7 +92,7 @@ export function ForProfessionals() {
             <DashboardCard scale={0.58} className="absolute -right-1 bottom-0 rotate-[4deg]" style={{ width: 222 }} />
           </div>
         </div>
-        <ul className="container-page mt-10 grid gap-4 sm:grid-cols-3">
+        <ul className="mob container-page mt-10 grid gap-4 sm:grid-cols-3">
           {BAR.map(({ icon: Icon, text }) => (
             <li key={text[0]} className="flex items-center gap-4 rounded-[22px] bg-navy p-5 text-white">
               <Icon className="shrink-0 text-4xl text-lime" /> <span className="font-medium">{text.join(' ')}</span>

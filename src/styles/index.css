@@ -24,12 +24,18 @@
 }
 
 /* Unidade de palco: 1 px da referência (1672 px de largura) proporcional à viewport */
-:root { --u: calc(min(100cqw, 1920px) / 1672); --green-a: color-mix(in srgb, #B7FF00 66%, #063B35); --green-b: color-mix(in srgb, #B7FF00 34%, #063B35); }
+:root {
+  /* Escala pela largura E pela altura: cada seção desktop cabe inteira na tela (piso de legibilidade 0.62) */
+  --uw: calc(min(100cqw, 1920px) / 1672);
+  --uh: calc(100svh / 941);
+  --u: min(var(--uw), max(0.62px, var(--uh)));
+  --ease-out: cubic-bezier(.16, 1, .3, 1); --green-a: color-mix(in srgb, #B7FF00 66%, #063B35); --green-b: color-mix(in srgb, #B7FF00 34%, #063B35); }
 
 @layer components {
   .lp { container-type: inline-size; overflow-x: clip; }
-  .stage { position: relative; width: 100%; max-width: 1920px; margin-inline: auto; }
-  .stage-art { position: absolute; left: 0; width: 100%; height: auto; pointer-events: none; user-select: none; }
+  .stage { position: relative; width: calc(1672 * var(--u)); max-width: none; margin-inline: auto; }
+  /* Arte com 400 px de borda estendida de cada lado: preenche a tela quando o palco é mais estreito que a viewport */
+  .stage-art { position: absolute; left: calc(-400 * var(--u)); width: calc(2472 * var(--u)); max-width: none; height: auto; pointer-events: none; user-select: none; }
   .tg { background: linear-gradient(175deg, var(--green-a) 25%, var(--green-b)); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .btn-green { background: linear-gradient(180deg, var(--green-a), var(--green-b)); }
   .soft { box-shadow: 0 2px 4px rgb(7 27 69 / .04), 0 14px 34px -10px rgb(7 27 69 / .16); }
@@ -41,16 +47,66 @@
   .underline-swoosh::after { content: ''; position: absolute; left: 2%; right: 4%; bottom: -0.12em; height: 0.14em; border-radius: 999px; background: var(--color-lime); transform-origin: left; }
 }
 
-/* Reveal on scroll */
-.reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); }
-.reveal.is-visible { opacity: 1; transform: none; }
-@keyframes float-y { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-8px) } }
-.animate-float { animation: float-y 6s ease-in-out infinite; }
+/* ───────── Motion ───────── */
+@keyframes rise { from { opacity: 0; translate: 0 22px; } to { opacity: 1; translate: 0 0; } }
+@keyframes drop { from { opacity: 0; translate: 0 -12px; } to { opacity: 1; translate: 0 0; } }
+@keyframes pop { from { opacity: 0; scale: .9; } to { opacity: 1; scale: 1; } }
+@keyframes art-in { from { opacity: 0; scale: 1.035; } to { opacity: 1; scale: 1; } }
+@keyframes float { 0%, 100% { translate: 0 0; } 50% { translate: 0 calc(-9 * var(--u, 1px)); } }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes drift { from { translate: 0 calc(26 * var(--u, 1px)); } to { translate: 0 calc(-26 * var(--u, 1px)); } }
+@keyframes menu-in { from { opacity: 0; translate: 0 -8px; } to { opacity: 1; translate: 0 0; } }
+@keyframes sheen { from { translate: -120% 0; } to { translate: 220% 0; } }
+@keyframes spin { to { rotate: 360deg; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Antes de entrar na viewport, os elementos aguardam ocultos (somente com JS ativo: html.motion) */
+  .motion .seq:not(.in) .stage > :not(.stage-art),
+  .motion .seq:not(.in) .stage li,
+  .motion .seq:not(.in) .mob > *,
+  .motion .seq:not(.in) .stage-art { opacity: 0; }
+
+  .motion .seq.in .stage > :not(.stage-art) { animation: rise .85s var(--ease-out) backwards; animation-delay: calc(var(--i, 0) * 65ms + 60ms); }
+  .motion .seq.in .stage li { animation: rise .8s var(--ease-out) backwards; animation-delay: calc(var(--i, 0) * 65ms + var(--j, 0) * 70ms + 120ms); }
+  .motion .seq.in .stage-art { animation: art-in 1.2s var(--ease-out) backwards; }
+  .motion .seq.in .mob > * { animation: rise .8s var(--ease-out) backwards; animation-delay: calc(var(--i, 0) * 90ms + 60ms); }
+  .motion header.seq.in .stage > * { animation-name: drop; }
+
+  /* Elementos decorativos: entrada com escala e flutuação suave depois */
+  .motion .seq.in .stage > .float { animation: pop .9s var(--ease-out) backwards, float 6.5s ease-in-out infinite; animation-delay: calc(var(--i, 0) * 65ms + 200ms), 1.4s; }
+  .float-solo { animation: float 6.5s ease-in-out 1s infinite; }
+  .motion .seq.in .swoosh path { stroke-dasharray: 1; animation: draw 1s var(--ease-out) .55s backwards; }
+
+  /* Parallax muito discreto (scroll-driven, onde suportado) */
+  .motion .seq.in .stage > .dashes { animation: pop .9s var(--ease-out) backwards; animation-delay: calc(var(--i, 0) * 65ms + 250ms); }
+  @supports (animation-timeline: view()) {
+    .motion .seq.in .stage > .dashes { animation: pop .9s var(--ease-out) backwards, drift linear both; animation-delay: calc(var(--i, 0) * 65ms + 250ms), 0s; animation-timeline: auto, view(); }
+  }
+  #menu-mobile:not([hidden]) { animation: menu-in .3s var(--ease-out); }
+}
+
+/* Índices de sequência */
+.stage > :nth-child(2) { --i: 1 } .stage > :nth-child(3) { --i: 2 } .stage > :nth-child(4) { --i: 3 } .stage > :nth-child(5) { --i: 4 }
+.stage > :nth-child(6) { --i: 5 } .stage > :nth-child(7) { --i: 6 } .stage > :nth-child(8) { --i: 7 } .stage > :nth-child(9) { --i: 8 }
+.stage > :nth-child(10) { --i: 9 } .stage > :nth-child(11) { --i: 10 } .stage > :nth-child(12) { --i: 11 } .stage > :nth-child(n+13) { --i: 12 }
+.stage li:nth-child(2) { --j: 1 } .stage li:nth-child(3) { --j: 2 } .stage li:nth-child(4) { --j: 3 } .stage li:nth-child(5) { --j: 4 } .stage li:nth-child(6) { --j: 5 }
+.mob > :nth-child(2) { --i: 1 } .mob > :nth-child(3) { --i: 2 } .mob > :nth-child(4) { --i: 3 } .mob > :nth-child(n+5) { --i: 4 }
+
+/* ───────── Microinterações ───────── */
+.fx { position: relative; overflow: hidden; isolation: isolate; transition: scale .3s var(--ease-out), box-shadow .3s var(--ease-out), filter .3s ease, background-color .25s ease, color .25s ease, border-color .25s ease; }
+.fx:hover { scale: 1.035; filter: brightness(1.04) saturate(1.06); box-shadow: 0 14px 30px -14px rgb(7 27 69 / .45); }
+.fx:active { scale: .97; transition-duration: .08s; filter: brightness(.98); }
+.fx-sheen::after { content: ''; position: absolute; inset: 0 auto 0 0; width: 40%; z-index: -1; background: linear-gradient(100deg, transparent, rgb(255 255 255 / .55), transparent); translate: -120% 0; pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) { .fx-sheen:hover::after { animation: sheen .8s var(--ease-out); } }
+.fx-card { transition: translate .35s var(--ease-out), box-shadow .35s var(--ease-out); }
+.fx-card:hover { translate: 0 -6px; box-shadow: 0 4px 8px rgb(7 27 69 / .05), 0 26px 44px -16px rgb(7 27 69 / .28); }
+.fx-card .fx-icon { transition: translate .45s var(--ease-out), rotate .45s var(--ease-out); }
+.fx-card:hover .fx-icon { translate: 0 -6px; rotate: -6deg; }
+.spinner { width: 1em; height: 1em; border-radius: 999px; border: 2.5px solid currentColor; border-right-color: transparent; animation: spin .7s linear infinite; }
+
+@keyframes fade-in { from { opacity: 0; transform: translateY(6px) } to { opacity: 1; transform: none } }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .reveal { opacity: 1; transform: none; transition: none; }
-  .animate-float { animation: none; }
-  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  .spinner { animation-duration: 1.2s !important; animation-iteration-count: infinite !important; }
 }
-@keyframes fade-in { from { opacity: 0; transform: translateY(6px) } to { opacity: 1; transform: none } }

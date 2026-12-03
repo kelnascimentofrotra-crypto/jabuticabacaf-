@@ -23,7 +23,7 @@ function Accordion({ desktop = false }: { desktop?: boolean }) {
         const b = `${base}-b${i}`;
         const pId = `${base}-p${i}`;
         return (
-          <div key={item.q} className={`soft bg-white transition-shadow ${isOpen ? 'ring-2 ring-lime' : ''}`} style={{ borderRadius: desktop ? u(20) : 18 }}>
+          <div key={item.q} className={`soft fx-card bg-white ${isOpen ? 'ring-2 ring-lime' : ''}`} style={{ borderRadius: desktop ? u(20) : 18 }}>
             <h3>
               <button id={b} type="button" aria-expanded={isOpen} aria-controls={pId} onClick={() => setOpen(isOpen ? null : i)} className="flex w-full items-center text-left font-bold text-navy" style={desktop ? { ...fs(25), height: u(66), paddingInline: `${u(30)} ${u(24)}`, gap: u(36) } : { fontSize: 16, minHeight: 60, padding: '8px 14px', gap: 14 }}>
                 <span className="flex shrink-0 items-center justify-center rounded-full bg-navy/5" style={desktop ? { width: u(52), height: u(52) } : { width: 40, height: 40 }}>
@@ -74,13 +74,13 @@ function SupportBar({ desktop = false }: { desktop?: boolean }) {
 
 export function Faq() {
   return (
-    <section id={SECTIONS.faq} aria-labelledby="faq-title" className="relative bg-white">
+    <section id={SECTIONS.faq} aria-labelledby="faq-title" className="seq relative bg-white">
       {/* Desktop: lista em fluxo para o acordeão poder expandir */}
       <div className="stage hidden dk:block" style={{ minHeight: u(941) }}>
-        <img src={art} alt="" aria-hidden width={1672} height={941} loading="lazy" decoding="async" className="stage-art" style={{ bottom: 0 }} />
-        <img src={bubble} alt="" aria-hidden width={155} height={130} loading="lazy" style={at(40, 30, 155, 130)} />
+        <img src={art} alt="" aria-hidden width={2472} height={941} loading="lazy" decoding="async" className="stage-art" style={{ bottom: 0 }} />
+        <img src={bubble} alt="" aria-hidden width={155} height={130} loading="lazy" className="float" style={at(40, 30, 155, 130)} />
         <p className="flex items-center rounded-full font-semibold text-navy" style={{ ...at(205, 55, undefined, 47), ...fs(22), fontWeight: 700, paddingInline: u(32), background: 'color-mix(in srgb, #B7FF00 70%, white)' }}>Tire suas dúvidas</p>
-        <Dashes style={at(650, 85, 110, 105)} />
+        <Dashes className="dashes" style={at(650, 85, 110, 105)} />
         <h2 id="faq-title" className="font-extrabold whitespace-nowrap text-navy" style={{ ...at(198, 102), ...fs(94, 80), letterSpacing: '-0.02em' }}>
           Perguntas<br /><span className="tg">Frequentes</span>
         </h2>
@@ -98,7 +98,7 @@ export function Faq() {
 
       {/* Tablet / mobile */}
       <div className="relative overflow-hidden pb-24 pt-16 dk:hidden">
-        <div className="container-page grid gap-10 md:grid-cols-[1.2fr_.8fr]">
+        <div className="mob container-page grid gap-10 md:grid-cols-[1.2fr_.8fr]">
           <div>
             <div className="flex items-center gap-3">
               <img src={bubble} alt="" aria-hidden width={155} height={130} className="w-16" />
@@ -111,7 +111,7 @@ export function Faq() {
           </div>
           <img src={photo} alt="Mulher pensativa com a mão no queixo" width={435} height={760} loading="lazy" decoding="async" className="mx-auto hidden w-full max-w-[360px] self-center rounded-[32px] object-cover md:block" />
         </div>
-        <div className="container-page mt-8"><SupportBar /></div>
+        <div className="mob container-page mt-8"><SupportBar /></div>
         <Waves className="absolute inset-x-0 bottom-0 h-12" />
       </div>
     </section>

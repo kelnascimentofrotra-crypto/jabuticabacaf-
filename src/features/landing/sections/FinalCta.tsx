@@ -5,8 +5,8 @@ import { ROUTES } from '@/config/routes';
 
 export function FinalCta() {
   return (
-    <section aria-labelledby="cta-title" className="py-16 sm:py-20">
-      <div className="container-page">
+    <section aria-labelledby="cta-title" className="seq py-16 sm:py-20">
+      <div className="mob container-page">
         <div className="relative overflow-hidden rounded-[36px] bg-navy px-6 py-14 text-center text-white sm:px-12 sm:py-20 lg:rounded-[48px]">
           <div aria-hidden className="pointer-events-none absolute -left-24 -top-24 size-80 rounded-full bg-electric/35 blur-3xl" />
           <div aria-hidden className="pointer-events-none absolute -bottom-28 -right-16 size-96 rounded-full bg-lime/30 blur-3xl" />

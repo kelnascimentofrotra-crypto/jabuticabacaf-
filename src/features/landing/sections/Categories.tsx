@@ -10,10 +10,10 @@ const CARD_X = [70, 329, 588, 847, 1106, 1365];
 
 export function Categories() {
   return (
-    <section id={SECTIONS.categories} aria-labelledby="cat-title" className="relative bg-snow">
+    <section id={SECTIONS.categories} aria-labelledby="cat-title" className="seq relative bg-snow">
       {/* Desktop */}
       <div className="stage hidden dk:block" style={{ height: u(941 - Y) }}>
-        <img src={art} alt="" aria-hidden width={1672} height={129} loading="lazy" decoding="async" className="stage-art" style={{ top: u(812 - Y) }} />
+        <img src={art} alt="" aria-hidden width={2472} height={129} loading="lazy" decoding="async" className="stage-art" style={{ top: u(812 - Y) }} />
         <p className="flex items-center rounded-full font-extrabold uppercase text-navy" style={{ ...at(73, 167 - Y, undefined, 43), ...fs(17.5), paddingInline: u(18), background: 'color-mix(in srgb, #B7FF00 30%, white)' }}>
           Explore por categoria
         </p>
@@ -21,7 +21,7 @@ export function Categories() {
           O que você está<br /><span className="italic" style={{ color: 'color-mix(in srgb, #071B45 82%, #087BFF)' }}>procurando?</span>
         </h2>
         <p className="font-medium text-ink-muted" style={{ ...at(74, 386 - Y), ...fs(24.5) }}>Encontre serviços e aproveite horários com preços especiais.</p>
-        <Link to={ROUTES.clientSearch} className="group flex items-center font-bold whitespace-nowrap text-forest" style={{ ...at(1336, 302 - Y), ...fs(21.5), gap: u(14), right: u(72), left: 'auto', justifyContent: 'space-between', minWidth: u(264), paddingBottom: u(6), borderBottom: `${u(3)} solid #B7FF00` }}>
+        <Link to={ROUTES.clientSearch} className="group flex items-center font-bold whitespace-nowrap text-forest transition-colors hover:text-navy" style={{ ...at(1336, 302 - Y), ...fs(21.5), gap: u(14), right: u(72), left: 'auto', justifyContent: 'space-between', minWidth: u(264), paddingBottom: u(6), borderBottom: `${u(3)} solid #B7FF00` }}>
           Ver todas as categorias <ArrowRight className="transition-transform group-hover:translate-x-1" style={{ width: u(24), height: u(24) }} />
         </Link>
         <ul>
@@ -35,19 +35,19 @@ export function Categories() {
 
       {/* Tablet / mobile */}
       <div className="py-16 dk:hidden">
-        <div className="container-page">
+        <div className="mob container-page">
           <p className="inline-flex rounded-full px-4 py-2 text-xs font-extrabold uppercase text-navy" style={{ background: 'color-mix(in srgb, #B7FF00 30%, white)' }}>Explore por categoria</p>
           <h2 className="mt-4 text-[2.4rem] leading-[1.02] font-extrabold tracking-[-0.02em] text-navy sm:text-5xl">O que você está procurando?</h2>
           <p className="mt-3 text-[17px] font-medium text-ink-muted">Encontre serviços e aproveite horários com preços especiais.</p>
         </div>
-        <ul className="container-page mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4 [scrollbar-width:none] sm:grid sm:grid-cols-3 sm:overflow-visible [&::-webkit-scrollbar]:hidden">
+        <ul className="mob container-page mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4 [scrollbar-width:none] sm:grid sm:grid-cols-3 sm:overflow-visible [&::-webkit-scrollbar]:hidden">
           {CATEGORIES.map((c) => (
             <li key={c.slug} className="w-[62%] shrink-0 snap-start sm:w-auto">
               <CategoryCard c={c} />
             </li>
           ))}
         </ul>
-        <div className="container-page mt-6">
+        <div className="mob container-page mt-6">
           <Link to={ROUTES.clientSearch} className="inline-flex items-center gap-2 border-b-[3px] border-lime pb-1 font-bold text-forest">
             Ver todas as categorias <ArrowRight />
           </Link>
@@ -61,7 +61,7 @@ function CategoryCard({ c, desktop = false }: { c: (typeof CATEGORIES)[number]; 
   return (
     <Link
       to={`${ROUTES.clientSearch}?categoria=${c.slug}`}
-      className="soft group flex h-full flex-col overflow-hidden bg-white transition-transform duration-300 hover:-translate-y-1.5"
+      className="soft fx-card group flex h-full flex-col overflow-hidden bg-white"
       style={{ borderRadius: desktop ? u(18) : 20 }}
     >
       <div className="overflow-hidden" style={{ height: desktop ? u(250) : undefined, aspectRatio: desktop ? undefined : '239/250' }}>

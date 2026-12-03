@@ -19,9 +19,23 @@ export function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState('topo');
+  const [hidden, setHidden] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
+    // Cabeçalho recolhe ao rolar para baixo e volta ao rolar para cima: libera a tela inteira para cada seção.
+    let last = window.scrollY;
+    let ticking = false;
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        const y = window.scrollY;
+        setScrolled(y > 8);
+        if (Math.abs(y - last) > 6) setHidden(y > last && y > 160);
+        last = y;
+        ticking = false;
+      });
+    };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -54,7 +68,10 @@ export function Header() {
   }, [open]);
 
   return (
-    <header className={`sticky top-0 z-50 transition-[background,box-shadow] duration-300 ${scrolled || open ? 'bg-snow/92 shadow-[0_1px_0_rgb(7_27_69/.06)] backdrop-blur-md' : 'bg-transparent'}`}>
+    <header
+      className={`seq in sticky top-0 z-50 transition-[background-color,box-shadow,translate] duration-500 ease-[cubic-bezier(.16,1,.3,1)] ${scrolled || open ? 'bg-snow/92 shadow-[0_1px_0_rgb(7_27_69/.06)] backdrop-blur-md' : 'bg-transparent'} ${hidden && !open ? '-translate-y-full' : ''}`}
+      onFocus={() => setHidden(false)}
+    >
       <a href="#conteudo" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded-full focus:bg-navy focus:px-4 focus:py-2 focus:text-white">
         Pular para o conteúdo
       </a>
@@ -81,14 +98,14 @@ export function Header() {
             ))}
           </ul>
         </nav>
-        <Link to={ROUTES.clientSearch} aria-label="Buscar horários" style={at(1250, 38, 46, 46)} className="flex items-center justify-center rounded-full bg-navy/6 text-navy transition-colors hover:bg-lime">
+        <Link to={ROUTES.clientSearch} aria-label="Buscar horários" style={at(1250, 38, 46, 46)} className="fx flex items-center justify-center rounded-full bg-navy/6 text-navy hover:bg-lime">
           <Search style={{ width: u(24), height: u(24) }} />
         </Link>
         <span aria-hidden style={at(1308, 46, 1.5, 32)} className="bg-navy/15" />
-        <Link to={ROUTES.login} style={{ ...at(1322, 38, 116, 48), ...fs(18.5), borderWidth: u(2) }} className="flex items-center justify-center rounded-full border-navy font-semibold text-navy transition-colors hover:bg-navy hover:text-white">
+        <Link to={ROUTES.login} style={{ ...at(1322, 38, 116, 48), ...fs(18.5), borderWidth: u(2) }} className="fx flex items-center justify-center rounded-full border-navy font-semibold text-navy hover:bg-navy hover:text-white">
           Entrar
         </Link>
-        <Link to={ROUTES.signup} style={{ ...at(1462, 38, 140, 48), ...fs(18.5) }} className="flex items-center justify-center rounded-full bg-lime font-bold text-navy shadow-[0_8px_20px_-10px_rgb(143_212_0)] transition-transform hover:-translate-y-0.5">
+        <Link to={ROUTES.signup} style={{ ...at(1462, 38, 140, 48), ...fs(18.5) }} className="fx fx-sheen flex items-center justify-center rounded-full bg-lime font-bold text-navy shadow-[0_8px_20px_-10px_rgb(143_212_0)]">
           Criar conta
         </Link>
       </div>
@@ -102,7 +119,7 @@ export function Header() {
         </div>
         <button
           type="button"
-          className="ml-auto inline-flex size-11 items-center justify-center rounded-full border border-navy/15 bg-white text-2xl text-navy sm:ml-1"
+          className="fx ml-auto inline-flex size-11 items-center justify-center rounded-full border border-navy/15 bg-white text-2xl text-navy sm:ml-1"
           aria-expanded={open}
           aria-controls="menu-mobile"
           aria-label={open ? 'Fechar menu' : 'Abrir menu'}
@@ -119,11 +136,11 @@ export function Header() {
               key={n.id}
               href={`#${n.id}`}
               onClick={() => setOpen(false)}
-              className="flex items-center justify-between border-b border-navy/8 py-4 text-xl font-bold text-navy"
+              className="group flex items-center justify-between border-b border-navy/8 py-4 text-xl font-bold text-navy transition-colors hover:text-forest"
               style={{ animation: `fade-in .35s ${i * 40}ms both` }}
             >
               {n.label}
-              <span aria-hidden className="text-lime-600">→</span>
+              <span aria-hidden className="text-lime-600 transition-transform duration-300 group-hover:translate-x-1">→</span>
             </a>
           ))}
           <div className="mt-8 grid gap-3 sm:hidden">
