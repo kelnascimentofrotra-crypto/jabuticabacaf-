@@ -26,9 +26,9 @@
 /* Unidade de palco: 1 px da referência (1672 px de largura) proporcional à viewport */
 :root {
   /* Escala pela largura E pela altura: cada seção desktop cabe inteira na tela (piso de legibilidade 0.62) */
-  --uw: calc(min(100cqw, 1920px) / 1672);
-  --uh: calc(100svh / 941);
-  --u: min(var(--uw), max(0.62px, var(--uh)));
+  /* 1px da referência (1672px). Escala apenas pela largura: o palco sempre ocupa 100% da largura.
+     Valor exato (sem barra de rolagem) definido via JS em main.tsx; aqui o fallback sem JS. */
+  --u: calc(min(100vw, 1920px) / 1672);
   --ease-out: cubic-bezier(.16, 1, .3, 1); --green-a: color-mix(in srgb, #B7FF00 66%, #063B35); --green-b: color-mix(in srgb, #B7FF00 34%, #063B35); }
 
 @layer components {
