@@ -1,10 +1,14 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
+import logo from '@/assets/images/logo.webp';
 import { Logo } from '@/components/brand/Logo';
 import { Button } from '@/components/ui/Button';
-import { Close, Menu } from '@/components/icons';
+import { Close, Menu, Search } from '@/components/icons';
 import { ROUTES, SECTIONS } from '@/config/routes';
+import { at, fs, u } from '../stage';
 
 const NAV = [
+  { id: 'topo', label: 'Início' },
   { id: SECTIONS.categories, label: 'Categorias' },
   { id: SECTIONS.howItWorks, label: 'Como funciona' },
   { id: SECTIONS.professionals, label: 'Para profissionais' },
@@ -14,7 +18,7 @@ const NAV = [
 export function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [active, setActive] = useState<string>('');
+  const [active, setActive] = useState('topo');
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -23,15 +27,20 @@ export function Header() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Destaca o item do menu da seção visível.
   useEffect(() => {
-    const targets = NAV.map((n) => document.getElementById(n.id)).filter(Boolean) as HTMLElement[];
+    const ids = [SECTIONS.categories, SECTIONS.howItWorks, SECTIONS.professionals, SECTIONS.benefits, SECTIONS.faq];
+    const targets = ids.map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
     const io = new IntersectionObserver(
-      (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
+      (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id === SECTIONS.benefits ? '' : e.target.id)),
       { rootMargin: '-45% 0px -50% 0px' },
     );
     targets.forEach((t) => io.observe(t));
-    return () => io.disconnect();
+    const onTop = () => window.scrollY < 200 && setActive('topo');
+    window.addEventListener('scroll', onTop, { passive: true });
+    return () => {
+      io.disconnect();
+      window.removeEventListener('scroll', onTop);
+    };
   }, []);
 
   useEffect(() => {
@@ -45,37 +54,55 @@ export function Header() {
   }, [open]);
 
   return (
-    <header className={`sticky top-0 z-50 transition-[background,box-shadow] duration-300 ${scrolled || open ? 'bg-snow/90 shadow-[0_1px_0_rgb(7_27_69/.06)] backdrop-blur-md' : 'bg-transparent'}`}>
+    <header className={`sticky top-0 z-50 transition-[background,box-shadow] duration-300 ${scrolled || open ? 'bg-snow/92 shadow-[0_1px_0_rgb(7_27_69/.06)] backdrop-blur-md' : 'bg-transparent'}`}>
       <a href="#conteudo" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded-full focus:bg-navy focus:px-4 focus:py-2 focus:text-white">
         Pular para o conteúdo
       </a>
-      <div className="container-page flex h-[72px] items-center gap-4 lg:h-20">
-        <Logo className="h-12 sm:h-14 lg:h-[60px]" />
 
-        <nav aria-label="Principal" className="ml-auto hidden lg:block">
-          <ul className="flex items-center gap-1">
+      {/* Desktop — fiel à referência */}
+      <div className="stage hidden dk:block" style={{ height: u(105) }}>
+        <Link to={ROUTES.home} aria-label="Vacancy — página inicial" style={at(70, 6, undefined, 100)} className="block">
+          <img src={logo} alt="Vacancy — Horários livres, serviços com desconto" width={375} height={105} className="h-full w-auto" />
+        </Link>
+        <nav aria-label="Principal" style={at(598, 40)}>
+          <ul className="flex items-center" style={{ gap: u(29) }}>
             {NAV.map((n) => (
               <li key={n.id}>
                 <a
                   href={`#${n.id}`}
                   aria-current={active === n.id ? 'true' : undefined}
-                  className={`relative rounded-full px-3.5 py-2 text-[15px] font-semibold transition-colors after:absolute after:inset-x-3.5 after:-bottom-0.5 after:h-[3px] after:origin-left after:rounded-full after:bg-lime after:transition-transform after:duration-300 ${active === n.id ? 'text-navy after:scale-x-100' : 'text-navy/75 hover:text-navy after:scale-x-0 hover:after:scale-x-100'}`}
+                  className={`relative block font-semibold text-navy transition-opacity ${active === n.id ? '' : 'opacity-85 hover:opacity-100'}`}
+                  style={fs(18.5, 40)}
                 >
                   {n.label}
+                  <span aria-hidden className={`absolute inset-x-0 rounded-full bg-lime transition-transform duration-300 ${active === n.id ? 'scale-x-100' : 'scale-x-0'}`} style={{ bottom: u(-6), height: u(4) }} />
                 </a>
               </li>
             ))}
           </ul>
         </nav>
+        <Link to={ROUTES.clientSearch} aria-label="Buscar horários" style={at(1250, 38, 46, 46)} className="flex items-center justify-center rounded-full bg-navy/6 text-navy transition-colors hover:bg-lime">
+          <Search style={{ width: u(24), height: u(24) }} />
+        </Link>
+        <span aria-hidden style={at(1308, 46, 1.5, 32)} className="bg-navy/15" />
+        <Link to={ROUTES.login} style={{ ...at(1322, 38, 116, 48), ...fs(18.5), borderWidth: u(2) }} className="flex items-center justify-center rounded-full border-navy font-semibold text-navy transition-colors hover:bg-navy hover:text-white">
+          Entrar
+        </Link>
+        <Link to={ROUTES.signup} style={{ ...at(1462, 38, 140, 48), ...fs(18.5) }} className="flex items-center justify-center rounded-full bg-lime font-bold text-navy shadow-[0_8px_20px_-10px_rgb(143_212_0)] transition-transform hover:-translate-y-0.5">
+          Criar conta
+        </Link>
+      </div>
 
-        <div className="ml-auto hidden items-center gap-3 sm:flex lg:ml-6">
+      {/* Tablet / mobile */}
+      <div className="container-page flex h-[72px] items-center gap-3 dk:hidden">
+        <Logo className="h-12 sm:h-14" />
+        <div className="ml-auto hidden items-center gap-3 sm:flex">
           <Button to={ROUTES.login} variant="outline" size="sm">Entrar</Button>
           <Button to={ROUTES.signup} size="sm">Criar conta</Button>
         </div>
-
         <button
           type="button"
-          className="ml-auto inline-flex size-11 items-center justify-center rounded-full border border-navy/15 bg-white text-2xl text-navy sm:ml-2 lg:hidden"
+          className="ml-auto inline-flex size-11 items-center justify-center rounded-full border border-navy/15 bg-white text-2xl text-navy sm:ml-1"
           aria-expanded={open}
           aria-controls="menu-mobile"
           aria-label={open ? 'Fechar menu' : 'Abrir menu'}
@@ -85,12 +112,7 @@ export function Header() {
         </button>
       </div>
 
-      {/* Menu compacto para tablet/mobile */}
-      <div
-        id="menu-mobile"
-        hidden={!open}
-        className="absolute inset-x-0 top-full h-[calc(100dvh-72px)] overflow-y-auto border-t border-navy/8 bg-snow lg:hidden"
-      >
+      <div id="menu-mobile" hidden={!open} className="absolute inset-x-0 top-full h-[calc(100dvh-72px)] overflow-y-auto border-t border-navy/8 bg-snow dk:hidden">
         <nav aria-label="Menu" className="container-page flex flex-col py-6">
           {NAV.map((n, i) => (
             <a
@@ -108,9 +130,6 @@ export function Header() {
             <Button to={ROUTES.signup} size="lg">Criar conta</Button>
             <Button to={ROUTES.login} size="lg" variant="outline">Entrar</Button>
           </div>
-          <Button to={ROUTES.signupProfessional} variant="ghost" className="mt-4 self-start !px-0">
-            Sou profissional →
-          </Button>
         </nav>
       </div>
     </header>

@@ -17,7 +17,7 @@ export interface Category {
 export const CATEGORIES: Category[] = [
   { slug: 'beleza', name: 'Beleza', description: 'Salões e cuidados', image: beleza, alt: 'Cliente lavando o cabelo em salão' },
   { slug: 'estetica', name: 'Estética', description: 'Tratamentos e estética', image: estetica, alt: 'Aplicação de máscara facial' },
-  { slug: 'barbearia', name: 'Barbearia', description: 'Cortes e barba', image: barbearia, alt: 'Homem fazendo a barba na barbearia' },
+  { slug: 'barbearia', name: 'Barbearia', description: 'Cortes e barbearias', image: barbearia, alt: 'Homem fazendo a barba na barbearia' },
   { slug: 'bem-estar', name: 'Bem-estar', description: 'Massagem e relaxamento', image: bemEstar, alt: 'Mulher se alongando' },
   { slug: 'pet', name: 'Pet', description: 'Banho e tosa', image: pet, alt: 'Cachorro tomando banho' },
   { slug: 'automotivo', name: 'Automotivo', description: 'Lavagem e cuidados', image: automotivo, alt: 'Lavagem de carro com esponja' },

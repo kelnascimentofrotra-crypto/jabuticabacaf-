@@ -1,4 +1,3 @@
-import { useReveal } from '@/hooks/useReveal';
 import { Header } from '@/features/landing/components/Header';
 import { Footer } from '@/features/landing/components/Footer';
 import { Hero } from '@/features/landing/sections/Hero';
@@ -11,9 +10,8 @@ import { FinalCta } from '@/features/landing/sections/FinalCta';
 
 /** Landing pública — sem ofertas reais, checkout ou agendamento. */
 export function LandingPage() {
-  useReveal();
   return (
-    <div id="topo" className="relative">
+    <div id="topo" className="lp relative bg-white">
       <Header />
       <main id="conteudo">
         <Hero />

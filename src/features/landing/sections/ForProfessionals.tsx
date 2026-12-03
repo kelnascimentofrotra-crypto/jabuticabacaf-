@@ -1,94 +1,105 @@
-import img from '@/assets/images/profissional.webp';
-import { Button } from '@/components/ui/Button';
-import { ArrowRight, CalendarCheck, Chart, Check, Store, Tag, Users } from '@/components/icons';
+import { Link } from 'react-router-dom';
+import art from '@/assets/art/profissionais.webp';
+import photo from '@/assets/images/profissional.webp';
+import { ArrowRight, Bolt, Briefcase, Calendar, ChartBars, Handshake, Shield, Store, Tag, Users } from '@/components/icons';
 import { ROUTES, SECTIONS } from '@/config/routes';
 import { SITE } from '@/config/site';
-import { SectionHeader } from '../components/SectionHeader';
+import { at, fs, u } from '../stage';
+import { Dashes, Swoosh } from '../components/Deco';
+import { DashboardCard } from '../components/DashboardCard';
+import { Waves } from '../components/Waves';
 
 const FEATURES = [
-  { icon: Store, text: 'Publique seus serviços' },
-  { icon: CalendarCheck, text: 'Defina sua disponibilidade' },
-  { icon: Tag, text: 'Escolha o desconto de cada horário' },
-  { icon: Users, text: 'Alcance novos clientes' },
+  { icon: ChartBars, text: ['Aumente sua', 'ocupação'], x: 88, y: 465 },
+  { icon: Users, text: ['Conquiste', 'novos clientes'], x: 405, y: 465 },
+  { icon: Calendar, text: ['Gerencie suas', 'reservas facilmente'], x: 88, y: 548 },
+  { icon: Tag, text: ['Defina seus horários', 'e descontos'], x: 405, y: 548 },
 ];
-
-/** Mockup conceitual do painel — sem dados reais. */
-function DashboardMockup() {
-  return (
-    <div className="w-[240px] rounded-3xl bg-white p-5 text-navy shadow-lift sm:w-[260px]" role="img" aria-label="Ilustração conceitual do painel do profissional">
-      <div className="flex items-center justify-between">
-        <p className="flex items-center gap-2 text-sm font-bold"><Chart className="text-electric" /> Seu painel</p>
-        <span className="rounded-full bg-navy/5 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-ink-muted">Ilustrativo</span>
-      </div>
-      <div className="mt-4 space-y-2" aria-hidden>
-        <div className="h-3 w-24 rounded-full bg-navy/10" />
-        <div className="h-6 w-36 rounded-lg bg-navy/15" />
-      </div>
-      <svg viewBox="0 0 220 70" className="mt-3 w-full" aria-hidden>
-        <defs>
-          <linearGradient id="dm-fill" x1="0" x2="0" y1="0" y2="1">
-            <stop offset="0" stopColor="#B7FF00" stopOpacity=".45" />
-            <stop offset="1" stopColor="#B7FF00" stopOpacity="0" />
-          </linearGradient>
-        </defs>
-        <path d="M0 58C30 50 45 56 70 44s45-6 70-18 50-6 80-22V70H0Z" fill="url(#dm-fill)" />
-        <path d="M0 58C30 50 45 56 70 44s45-6 70-18 50-6 80-22" fill="none" stroke="#6fd61a" strokeWidth="3" strokeLinecap="round" />
-        <circle cx="218" cy="5" r="5" fill="#B7FF00" stroke="#063B35" strokeWidth="2" />
-      </svg>
-      <div className="mt-3 flex items-center gap-2 rounded-xl bg-lime/30 px-3 py-2 text-xs font-bold text-forest">
-        <CalendarCheck /> Reservas do dia
-      </div>
-    </div>
-  );
-}
+const BAR = [
+  { icon: Handshake, text: ['Parceria que', 'faz a diferença'] },
+  { icon: Shield, text: ['Pagamento seguro', 'pela plataforma'] },
+  { icon: Bolt, text: [`Comissão de ${SITE.partnerCommission} só sobre`, 'vendas concluídas'] },
+];
+const pale = 'color-mix(in srgb, #B7FF00 22%, white)';
 
 export function ForProfessionals() {
   return (
-    <section id={SECTIONS.professionals} aria-labelledby="pro-title" className="py-6 sm:py-10">
-      <div className="container-page">
-        <div className="relative overflow-hidden rounded-[36px] bg-gradient-to-br from-navy via-[#08264f] to-forest px-6 py-14 text-white sm:px-10 sm:py-16 lg:rounded-[48px] lg:px-16 lg:py-20">
-          <div aria-hidden className="pointer-events-none absolute -right-20 -top-24 size-[460px] rounded-full bg-lime/20 blur-3xl" />
-          <div aria-hidden className="pointer-events-none absolute -bottom-32 left-1/3 size-[380px] rounded-full bg-electric/25 blur-3xl" />
+    <section id={SECTIONS.professionals} aria-labelledby="pro-title" className="relative bg-white">
+      {/* Desktop */}
+      <div className="stage hidden dk:block" style={{ height: u(941) }}>
+        <img src={art} alt="" aria-hidden width={1672} height={941} loading="lazy" decoding="async" className="stage-art" style={{ top: 0 }} />
+        <Dashes style={at(600, 95, 120, 120)} />
+        <p className="flex items-center rounded-full font-semibold text-navy" style={{ ...at(70, 62, undefined, 50), ...fs(20.5), gap: u(16), paddingInline: `${u(24)} ${u(20)}`, background: pale }}>
+          <Store style={{ width: u(30), height: u(30) }} /> Para profissionais e estabelecimentos
+        </p>
+        <h2 id="pro-title" className="font-extrabold whitespace-nowrap text-navy" style={{ ...at(86, 132), ...fs(74, 71), letterSpacing: '-0.02em' }}>
+          Transforme<br />horários ociosos em<br /><span className="tg">mais faturamento</span>!
+        </h2>
+        <p className="font-semibold text-navy" style={{ ...at(88, 372, 700), ...fs(25.5, 34) }}>
+          Cadastre seus serviços, defina seus descontos<br />e alcance novos clientes de forma simples e eficiente.
+        </p>
+        <ul>
+          {FEATURES.map(({ icon: Icon, text, x, y }) => (
+            <li key={text[0]} className="absolute flex items-center font-semibold text-navy" style={{ ...at(x, y), ...fs(21, 26), gap: u(18) }}>
+              <span className="flex shrink-0 items-center justify-center rounded-full" style={{ width: u(64), height: u(64), background: pale }}>
+                <Icon strokeWidth={2.4} style={{ width: u(30), height: u(30) }} />
+              </span>
+              <span>{text[0]}<br />{text[1]}</span>
+            </li>
+          ))}
+        </ul>
+        <Link to={ROUTES.signupProfessional} className="flex items-center justify-center rounded-full bg-lime font-extrabold text-navy shadow-[0_14px_30px_-14px_rgb(143_212_0)] transition-transform hover:-translate-y-0.5" style={{ ...at(88, 640, 400, 75), ...fs(23.5), gap: u(16) }}>
+          <Briefcase style={{ width: u(30), height: u(30) }} /> Cadastrar meu negócio <ArrowRight style={{ width: u(26), height: u(26) }} />
+        </Link>
+        <p className="text-center font-medium text-ink-muted" style={{ ...at(40, 727, 496), ...fs(16.5) }}>
+          Cadastro <span className="relative">gratuito<Swoosh className="absolute left-0" style={{ top: '100%', width: '100%', height: u(10) }} /></span>, comissão só sobre vendas concluídas.
+        </p>
+        <DashboardCard scale="var(--u)" className="absolute" style={{ ...at(1220, 160, 378, 388), transform: 'rotate(4deg)' }} />
+        <ul className="absolute flex items-center bg-navy text-white" style={{ ...at(446, 764, 1134, 133), borderRadius: u(34), border: `${u(1.5)} solid rgb(255 255 255 / .12)` }}>
+          {BAR.map(({ icon: Icon, text }, i) => (
+            <li key={text[0]} className="relative flex h-full items-center" style={{ width: u(i === 2 ? 444 : 345), paddingLeft: u(i === 0 ? 45 : 50), gap: u(20) }}>
+              {i > 0 && <span aria-hidden className="absolute left-0 bg-white/35" style={{ width: u(2), height: u(66) }} />}
+              <Icon className="shrink-0 text-lime" style={{ width: u(60), height: u(60) }} />
+              <span className="font-medium" style={fs(22.5, 28)}>{text[0]}<br />{text[1]}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
 
-          <div className="relative grid items-center gap-12 lg:grid-cols-[1.1fr_.9fr]">
-            <div>
-              <SectionHeader
-                light
-                id="pro-title"
-                eyebrow="Para profissionais e estabelecimentos"
-                title={<>Transforme horários ociosos em <span className="text-lime">novas oportunidades</span> de faturamento.</>}
-                description="Publique seus serviços, defina sua disponibilidade e o desconto de cada horário. A Vacancy leva seus horários livres até quem está procurando."
-              />
-
-              <ul className="reveal mt-8 grid gap-3 sm:grid-cols-2">
-                {FEATURES.map(({ icon: Icon, text }) => (
-                  <li key={text} className="flex items-center gap-3 rounded-2xl bg-white/6 px-4 py-3 ring-1 ring-white/10">
-                    <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-lime text-lg text-navy"><Icon /></span>
-                    <span className="font-semibold">{text}</span>
-                  </li>
-                ))}
-              </ul>
-
-              <div className="reveal mt-8 flex flex-col gap-5 sm:flex-row sm:items-center">
-                <Button to={ROUTES.signupProfessional} size="lg" iconLeft={<Store />} iconRight={<ArrowRight />}>
-                  Cadastrar meu negócio
-                </Button>
-                <ul className="space-y-1 text-sm text-white/80">
-                  <li className="flex items-center gap-2"><Check className="text-lime" /> Cadastro gratuito</li>
-                  <li className="flex items-center gap-2"><Check className="text-lime" /> Comissão de {SITE.partnerCommission} somente sobre vendas concluídas</li>
-                </ul>
-              </div>
-            </div>
-
-            <div className="reveal relative mx-auto w-full max-w-[380px] pb-10 lg:max-w-[420px]">
-              <div aria-hidden className="absolute inset-x-4 bottom-6 top-8 rounded-[40px] bg-gradient-to-br from-lime to-[#3fae1d]" />
-              <img src={img} alt="Profissional sorridente usando avental com a marca Vacancy" width={507} height={769} loading="lazy" decoding="async" className="relative w-full rounded-[40px] object-cover" />
-              <div className="animate-float absolute -bottom-2 -left-2 sm:-left-10">
-                <DashboardMockup />
-              </div>
-            </div>
+      {/* Tablet / mobile */}
+      <div className="relative overflow-hidden pb-24 pt-16 dk:hidden">
+        <div className="container-page grid items-center gap-10 md:grid-cols-[1.1fr_.9fr]">
+          <div>
+            <p className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold text-navy" style={{ background: pale }}><Store /> Para profissionais e estabelecimentos</p>
+            <h2 className="mt-4 text-[2.5rem] leading-[1] font-extrabold tracking-[-0.02em] text-navy sm:text-5xl">Transforme horários ociosos em <span className="tg">mais faturamento</span>!</h2>
+            <p className="mt-4 text-[17px] leading-relaxed font-medium text-navy">Cadastre seus serviços, defina seus descontos e alcance novos clientes de forma simples e eficiente.</p>
+            <ul className="mt-6 grid grid-cols-2 gap-4">
+              {FEATURES.map(({ icon: Icon, text }) => (
+                <li key={text[0]} className="flex items-center gap-3 text-[15px] leading-snug font-medium text-navy">
+                  <span className="flex size-12 shrink-0 items-center justify-center rounded-full text-xl" style={{ background: pale }}><Icon /></span>
+                  {text.join(' ')}
+                </li>
+              ))}
+            </ul>
+            <Link to={ROUTES.signupProfessional} className="mt-8 flex h-15 items-center justify-center gap-3 rounded-full bg-lime text-lg font-extrabold text-navy sm:inline-flex sm:px-9">
+              <Briefcase className="text-xl" /> Cadastrar meu negócio <ArrowRight />
+            </Link>
+            <p className="mt-3 text-center text-sm font-medium text-ink-muted sm:text-left">Cadastro gratuito, comissão só sobre vendas concluídas.</p>
+          </div>
+          <div className="relative mx-auto w-full max-w-[420px] pb-10">
+            <div aria-hidden className="absolute inset-x-6 bottom-10 top-10 rounded-[48%_52%_40%_60%] bg-gradient-to-br from-lime to-[var(--green-b)]" />
+            <img src={photo} alt="Profissional sorridente usando avental com a marca Vacancy" width={507} height={769} loading="lazy" decoding="async" className="relative w-[78%] rounded-[32px] object-cover" />
+            <DashboardCard scale={0.58} className="absolute -right-1 bottom-0 rotate-[4deg]" style={{ width: 222 }} />
           </div>
         </div>
+        <ul className="container-page mt-10 grid gap-4 sm:grid-cols-3">
+          {BAR.map(({ icon: Icon, text }) => (
+            <li key={text[0]} className="flex items-center gap-4 rounded-[22px] bg-navy p-5 text-white">
+              <Icon className="shrink-0 text-4xl text-lime" /> <span className="font-medium">{text.join(' ')}</span>
+            </li>
+          ))}
+        </ul>
+        <Waves className="absolute inset-x-0 bottom-0 h-12" />
       </div>
     </section>
   );

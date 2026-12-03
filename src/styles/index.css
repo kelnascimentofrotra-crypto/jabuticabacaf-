@@ -8,7 +8,9 @@
   --color-lime-600: #8fd400;
   --color-electric: #087bff;
   --color-snow: #f8faf5;
-  --color-ink-muted: #4a5878;
+  --color-ink-muted: #515f7d;
+  --color-pale: #e9f8c4;
+  --breakpoint-dk: 73.75rem;
   --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --shadow-card: 0 1px 2px rgb(7 27 69 / 0.04), 0 8px 24px -8px rgb(7 27 69 / 0.12);
   --shadow-lift: 0 2px 4px rgb(7 27 69 / 0.06), 0 18px 40px -12px rgb(7 27 69 / 0.22);
@@ -21,7 +23,16 @@
   ::selection { background: var(--color-lime); color: var(--color-navy); }
 }
 
+/* Unidade de palco: 1 px da referência (1672 px de largura) proporcional à viewport */
+:root { --u: calc(min(100cqw, 1920px) / 1672); --green-a: color-mix(in srgb, #B7FF00 66%, #063B35); --green-b: color-mix(in srgb, #B7FF00 34%, #063B35); }
+
 @layer components {
+  .lp { container-type: inline-size; overflow-x: clip; }
+  .stage { position: relative; width: 100%; max-width: 1920px; margin-inline: auto; }
+  .stage-art { position: absolute; left: 0; width: 100%; height: auto; pointer-events: none; user-select: none; }
+  .tg { background: linear-gradient(175deg, var(--green-a) 25%, var(--green-b)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .btn-green { background: linear-gradient(180deg, var(--green-a), var(--green-b)); }
+  .soft { box-shadow: 0 2px 4px rgb(7 27 69 / .04), 0 14px 34px -10px rgb(7 27 69 / .16); }
   .container-page { @apply mx-auto w-full max-w-[1240px] px-5 sm:px-8 lg:px-10; }
   .eyebrow { @apply inline-flex items-center gap-2 rounded-full bg-lime/30 px-3.5 py-1.5 text-xs font-bold uppercase tracking-wide text-forest; }
   .display { @apply font-extrabold tracking-[-0.03em] leading-[1.02]; }
