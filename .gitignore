@@ -4,6 +4,7 @@
 # Node / Vite
 node_modules/
 dist/
+dist-artifact/
 *.local
 .env
 .env.*

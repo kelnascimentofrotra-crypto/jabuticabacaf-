@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react';
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, MemoryRouter, Route, Routes } from 'react-router-dom';
 import { AuthProvider } from './auth/AuthProvider';
 import { RequireAuth } from './auth/RequireAuth';
 import { ScrollManager } from './ScrollManager';
@@ -17,9 +17,12 @@ const ProfessionalHomePage = lazy(() => import('@/pages/professional/Professiona
 const LegalPage = lazy(() => import('@/pages/legal/LegalPage'));
 const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'));
 
+// Prévia em arquivo único (artefato) não controla a URL: usa roteamento em memória.
+const Router = import.meta.env.VITE_ROUTER === 'memory' ? MemoryRouter : BrowserRouter;
+
 export function App() {
   return (
-    <BrowserRouter>
+    <Router>
       <AuthProvider>
         <ScrollManager />
         <Suspense fallback={<div className="min-h-dvh bg-snow" aria-busy="true" />}>
@@ -54,6 +57,6 @@ export function App() {
           </Routes>
         </Suspense>
       </AuthProvider>
-    </BrowserRouter>
+    </Router>
   );
 }
