@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import logo from '@/assets/images/logo.webp';
 import { Logo } from '@/components/brand/Logo';
@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/Button';
 import { Close, Menu, Search } from '@/components/icons';
 import { ROUTES, SECTIONS } from '@/config/routes';
 import { at, fs, u } from '../stage';
+import { MobileMenu } from './MobileMenu';
 
 const NAV = [
   { id: 'topo', label: 'Início' },
@@ -20,6 +21,8 @@ export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState('topo');
   const [hidden, setHidden] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const closeMenu = () => { setOpen(false); toggleRef.current?.focus({ preventScroll: true }); };
 
   useEffect(() => {
     // Cabeçalho recolhe ao rolar para baixo e volta ao rolar para cima: libera a tela inteira para cada seção.
@@ -59,7 +62,7 @@ export function Header() {
 
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : '';
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape' && open) closeMenu(); };
     window.addEventListener('keydown', onKey);
     return () => {
       document.body.style.overflow = '';
@@ -118,6 +121,7 @@ export function Header() {
           <Button to={ROUTES.signup} size="sm">Criar conta</Button>
         </div>
         <button
+          ref={toggleRef}
           type="button"
           className="fx ml-auto inline-flex size-11 items-center justify-center rounded-full border border-navy/15 bg-white text-2xl text-navy sm:ml-1"
           aria-expanded={open}
@@ -129,26 +133,7 @@ export function Header() {
         </button>
       </div>
 
-      <div id="menu-mobile" hidden={!open} className="absolute inset-x-0 top-full h-[calc(100dvh-72px)] overflow-y-auto border-t border-navy/8 bg-snow dk:hidden">
-        <nav aria-label="Menu" className="container-page flex flex-col py-6">
-          {NAV.map((n, i) => (
-            <a
-              key={n.id}
-              href={`#${n.id}`}
-              onClick={() => setOpen(false)}
-              className="group flex items-center justify-between border-b border-navy/8 py-4 text-xl font-bold text-navy transition-colors hover:text-forest"
-              style={{ animation: `fade-in .35s ${i * 40}ms both` }}
-            >
-              {n.label}
-              <span aria-hidden className="text-lime-600 transition-transform duration-300 group-hover:translate-x-1">→</span>
-            </a>
-          ))}
-          <div className="mt-8 grid gap-3 sm:hidden">
-            <Button to={ROUTES.signup} size="lg">Criar conta</Button>
-            <Button to={ROUTES.login} size="lg" variant="outline">Entrar</Button>
-          </div>
-        </nav>
-      </div>
+      <MobileMenu open={open} onClose={closeMenu} active={active} />
     </header>
   );
 }

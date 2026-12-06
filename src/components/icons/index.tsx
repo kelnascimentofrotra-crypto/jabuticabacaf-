@@ -39,3 +39,7 @@ export const Piggy = (p: P) => <S {...p}><path d="M19 10.5c1 .3 1.5 1 1.5 1.8V14
 export const ArrowUp = (p: P) => <S {...p}><path d="M12 19V5M6 11l6-6 6 6" /></S>;
 export const ChartBars = (p: P) => <S {...p}><path d="M4 20h16M7 16v-3M11 16V9M15 16v-5M19 16V6" /></S>;
 export const Ban = (p: P) => <S {...p}><circle cx="12" cy="12" r="9" /><path d="M6 6l12 12M9 13.5h.01M15 10.5h.01" /></S>;
+export const Home = (p: P) => <S {...p}><path d="M3.5 10.5 12 3.5l8.5 7" /><path d="M5.5 9v11h13V9" /><path d="M10 20v-5.5h4V20" /></S>;
+export const Grid = (p: P) => <S {...p}><rect x="3.5" y="3.5" width="7" height="7" rx="2" /><rect x="13.5" y="3.5" width="7" height="7" rx="2" /><rect x="3.5" y="13.5" width="7" height="7" rx="2" /><rect x="13.5" y="13.5" width="7" height="7" rx="2" /></S>;
+export const Info = (p: P) => <S {...p}><circle cx="12" cy="12" r="9" /><path d="M12 11v5.5M12 7.6v.1" /></S>;
+export const ChevronDown = (p: P) => <S {...p}><path d="m6 9 6 6 6-6" /></S>;
