@@ -14,12 +14,33 @@
     <meta property="og:title" content="Vacancy — Horários livres, serviços com desconto" />
     <meta property="og:description" content="Serviços com preços especiais em horários disponíveis perto de você." />
     <meta name="twitter:card" content="summary" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800&display=swap" rel="stylesheet" />
+    <!--preload-->
+    <script>
+      /* Antes da 1ª pintura: escala do palco desktop e ativação das animações (sem flash/salto). */
+      (function (r) {
+        r.style.setProperty('--u', Math.min(r.clientWidth, 1920) / 1672 + 'px');
+        /* Rotas fora da landing: o HTML pré-renderizado (landing) fica oculto até o app renderizar a rota certa. */
+        if (location.pathname !== '/') r.classList.add('spa');
+        /* Âncoras (#secao): renderiza todas as seções antes de rolar, para a posição final ser exata. */
+        if (location.hash) r.classList.add('cv-off');
+        document.addEventListener('click', function (e) {
+          var a = e.target.closest && e.target.closest('a[href*="#"]');
+          if (a) r.classList.add('cv-off');
+        }, true);
+        if (!('IntersectionObserver' in window)) return;
+        r.classList.add('motion');
+        /* Revela cada seção ao entrar na viewport — funciona antes mesmo do JS da aplicação carregar. */
+        var io = new IntersectionObserver(function (es) {
+          es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+        }, { threshold: 0.12 });
+        window.__lpObserve = function () { document.querySelectorAll('.seq:not(.in)').forEach(function (el) { io.observe(el); }); };
+        document.addEventListener('DOMContentLoaded', window.__lpObserve);
+      })(document.documentElement);
+    </script>
+    <style>.spa #root { visibility: hidden; }</style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><!--app--></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

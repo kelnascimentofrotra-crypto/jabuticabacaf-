@@ -23,6 +23,14 @@ const Router = import.meta.env.VITE_ROUTER === 'memory' ? MemoryRouter : Browser
 export function App() {
   return (
     <Router>
+      <AppRoutes />
+    </Router>
+  );
+}
+
+/** Árvore de rotas sem o Router (permite pré-renderizar a landing com StaticRouter). */
+export function AppRoutes() {
+  return (
       <AuthProvider>
         <ScrollManager />
         <Suspense fallback={<div className="min-h-dvh bg-snow" aria-busy="true" />}>
@@ -57,6 +65,5 @@ export function App() {
           </Routes>
         </Suspense>
       </AuthProvider>
-    </Router>
   );
 }

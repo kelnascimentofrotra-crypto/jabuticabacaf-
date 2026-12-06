@@ -1,5 +1,10 @@
 @import 'tailwindcss';
 
+/* Fonte servida pelo próprio site (subset pt-BR, variável 200–800): sem bloqueio de renderização do Google Fonts. */
+@font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 200 800; font-display: swap; src: url('../assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2') format('woff2-variations'); unicode-range: U+0020-007E, U+00A0-00FF, U+2013-2014, U+2018-201D, U+2022, U+2026, U+20AC, U+2192; }
+@font-face { font-family: 'Plus Jakarta Sans'; font-style: italic; font-weight: 200 800; font-display: swap; src: url('../assets/fonts/plus-jakarta-sans-latin-wght-italic.woff2') format('woff2-variations'); unicode-range: U+0020-007E, U+00A0-00FF, U+2013-2014, U+2018-201D, U+2022, U+2026, U+20AC, U+2192; }
+
+
 @theme {
   --color-navy: #071b45;
   --color-navy-800: #0c2558;
@@ -48,6 +53,14 @@
 }
 
 /* ───────── Motion ───────── */
+@keyframes focus-in { from { translate: 0 18px; filter: blur(6px); } to { translate: 0 0; filter: none; } }
+@keyframes art-zoom { from { scale: 1.04; } to { scale: 1; } }
+@keyframes shine { from { background-position: 120% 0, 0 0; } to { background-position: -60% 0, 0 0; } }
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+@keyframes ring { 0% { box-shadow: 0 0 0 0 rgb(183 255 0 / .6); } 70%, 100% { box-shadow: 0 0 0 16px rgb(183 255 0 / 0); } }
+@keyframes progress { to { scale: 1 1; } }
+@keyframes cover-in { from { scale: 1.06; } to { scale: 1; } }
+@keyframes breathe { 0%, 100% { scale: 1; } 50% { scale: 1.025; } }
 @keyframes rise { from { opacity: 0; translate: 0 22px; } to { opacity: 1; translate: 0 0; } }
 @keyframes drop { from { opacity: 0; translate: 0 -12px; } to { opacity: 1; translate: 0 0; } }
 @keyframes pop { from { opacity: 0; scale: .9; } to { opacity: 1; scale: 1; } }
@@ -61,21 +74,44 @@
 
 @media (prefers-reduced-motion: no-preference) {
   /* Antes de entrar na viewport, os elementos aguardam ocultos (somente com JS ativo: html.motion) */
-  .motion .seq:not(.in) .stage > :not(.stage-art),
+  .motion .seq:not(.in) .stage > :not(.stage-art, picture),
   .motion .seq:not(.in) .stage li,
   .motion .seq:not(.in) .mob > *,
   .motion .seq:not(.in) .stage-art { opacity: 0; }
 
-  .motion .seq.in .stage > :not(.stage-art) { animation: rise .85s var(--ease-out) backwards; animation-delay: calc(var(--i, 0) * 65ms + 60ms); }
+  .motion .seq.in .stage > :not(.stage-art, picture) { animation: rise .85s var(--ease-out) backwards; animation-delay: calc(var(--i, 0) * 65ms + 60ms); }
   .motion .seq.in .stage li { animation: rise .8s var(--ease-out) backwards; animation-delay: calc(var(--i, 0) * 65ms + var(--j, 0) * 70ms + 120ms); }
   .motion .seq.in .stage-art { animation: art-in 1.2s var(--ease-out) backwards; }
   .motion .seq.in .mob > * { animation: rise .8s var(--ease-out) backwards; animation-delay: calc(var(--i, 0) * 90ms + 60ms); }
   .motion header.seq.in .stage > * { animation-name: drop; }
+  /* Hero: visível desde a 1ª pintura (sem opacity 0) — entrada por deslocamento + foco, sem atrasar o LCP. */
+  .motion .hero.seq.in .stage > :not(.stage-art, picture), .motion .hero.seq.in .mob > * { animation-name: focus-in; }
+  .motion .hero.seq.in .stage-art { animation-name: art-zoom; }
 
   /* Elementos decorativos: entrada com escala e flutuação suave depois */
   .motion .seq.in .stage > .float { animation: pop .9s var(--ease-out) backwards, float 6.5s ease-in-out infinite; animation-delay: calc(var(--i, 0) * 65ms + 200ms), 1.4s; }
   .float-solo { animation: float 6.5s ease-in-out 1s infinite; }
   .motion .seq.in .swoosh path { stroke-dasharray: 1; animation: draw 1s var(--ease-out) .55s backwards; }
+  /* Elementos que cobrem UI "assada" na arte de fundo: nunca transparentes nem menores que a cópia abaixo.
+     Entram por escala (106% → 100%) e "respiram" acima de 100% em vez de flutuar — a cópia assada nunca aparece. */
+  .motion .seq.in .stage > .cover.cover { animation: cover-in .9s var(--ease-out) backwards; animation-delay: calc(var(--i, 0) * 65ms + 60ms); }
+  .motion .seq.in .stage > .cover.cover.float { animation: cover-in .9s var(--ease-out) backwards, breathe 5.5s ease-in-out 1.4s infinite; }
+  /* Gráfico do painel: linha desenhada + ponto final surgindo */
+  .motion .seq.in .draw path { stroke-dasharray: 1; animation: draw 1.6s var(--ease-out) .7s backwards; }
+  .motion .seq.in .draw-dot { transform-box: fill-box; transform-origin: center; animation: pop .5s var(--ease-out) 2.1s backwards; }
+  /* Fotos dos cards: leve zoom-out acompanhando a entrada do card */
+  .motion .seq.in .stage li img, .motion .seq.in .mob li img { animation: art-zoom 1.1s var(--ease-out) backwards; animation-delay: calc(var(--i, 0) * 65ms + var(--j, 0) * 70ms + 120ms); }
+  /* Brilho que atravessa as palavras em destaque (uma vez, na entrada) */
+  .motion .seq.in .tg { background-image: linear-gradient(105deg, transparent 42%, rgb(255 255 255 / .7) 50%, transparent 58%), linear-gradient(175deg, var(--green-a) 25%, var(--green-b)); background-size: 300% 100%, 100% 100%; background-repeat: no-repeat; animation: shine 1.6s var(--ease-out) .9s both; }
+  /* Ícones 3D flutuando suavemente (transform não conflita com o hover em translate/rotate) */
+  .fx-icon { animation: bob 4.5s ease-in-out infinite; animation-delay: calc(var(--j, 0) * -1.1s); }
+  /* CTAs principais: anel pulsante */
+  .pulse { animation: ring 2.6s var(--ease-out) 1.5s infinite; }
+  .pulse:hover, .pulse:focus-visible { animation: none; }
+  /* Barra de progresso de leitura (animação guiada pela rolagem, sem JS) */
+  @supports (animation-timeline: scroll()) {
+    .scroll-progress { position: fixed; inset: 0 0 auto; height: 3px; z-index: 60; background: linear-gradient(90deg, var(--color-lime), var(--green-a)); transform-origin: 0 50%; scale: 0 1; animation: progress linear both; animation-timeline: scroll(root); pointer-events: none; }
+  }
 
   /* Parallax muito discreto (scroll-driven, onde suportado) */
   .motion .seq.in .stage > .dashes { animation: pop .9s var(--ease-out) backwards; animation-delay: calc(var(--i, 0) * 65ms + 250ms); }
@@ -115,3 +151,7 @@
    `body{font:...}` injetados por hosts/visualizadores) venceriam qualquer regra em @layer. */
 .stage img, img.stage-art { max-width: none; }
 body { font-family: var(--font-sans); font-size: 16px; background-color: var(--color-snow); color: var(--color-navy); }
+
+/* Seções abaixo da dobra: layout/pintura (e imagens lazy) só quando se aproximam da viewport. */
+#conteudo > section:not(.hero), .lp > footer { content-visibility: auto; contain-intrinsic-size: auto 900px; }
+.cv-off #conteudo > section, .cv-off .lp > footer { content-visibility: visible; }

@@ -19,7 +19,7 @@ export function FinalCta() {
             </h2>
             <p className="mx-auto mt-5 max-w-xl text-lg text-white/75">Crie sua conta e encontre serviços com preços especiais perto de você.</p>
             <div className="mt-9 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
-              <Button to={ROUTES.signup} size="lg" iconRight={<ArrowRight />}>Criar conta</Button>
+              <Button to={ROUTES.signup} size="lg" className="pulse" iconRight={<ArrowRight />}>Criar conta</Button>
               <Button to={ROUTES.login} size="lg" variant="outline-light">Entrar</Button>
             </div>
             <p className="mt-7 text-sm text-white/70">

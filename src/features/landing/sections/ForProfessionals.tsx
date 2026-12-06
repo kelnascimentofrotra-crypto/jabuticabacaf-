@@ -48,14 +48,14 @@ export function ForProfessionals() {
             </li>
           ))}
         </ul>
-        <Link to={ROUTES.signupProfessional} className="fx fx-sheen flex items-center justify-center rounded-full bg-lime font-extrabold text-navy shadow-[0_14px_30px_-14px_rgb(143_212_0)]" style={{ ...at(88, 640, 400, 75), ...fs(23.5), gap: u(16) }}>
+        <Link to={ROUTES.signupProfessional} className="pulse fx fx-sheen flex items-center justify-center rounded-full bg-lime font-extrabold text-navy shadow-[0_14px_30px_-14px_rgb(143_212_0)]" style={{ ...at(88, 640, 400, 75), ...fs(23.5), gap: u(16) }}>
           <Briefcase style={{ width: u(30), height: u(30) }} /> Cadastrar meu negócio <ArrowRight style={{ width: u(26), height: u(26) }} />
         </Link>
         <p className="text-center font-medium text-ink-muted" style={{ ...at(40, 727, 496), ...fs(16.5) }}>
           Cadastro <span className="relative">gratuito<Swoosh className="absolute left-0" style={{ top: '100%', width: '100%', height: u(10) }} /></span>, comissão só sobre vendas concluídas.
         </p>
-        <DashboardCard scale="var(--u)" className="float absolute" style={{ ...at(1220, 160, 378, 388), transform: 'rotate(4deg)' }} />
-        <ul className="absolute flex items-center bg-navy text-white" style={{ ...at(446, 764, 1134, 133), borderRadius: u(34), border: `${u(1.5)} solid rgb(255 255 255 / .12)` }}>
+        <DashboardCard scale="var(--u)" className="cover float absolute" style={{ ...at(1220, 160, 378, 388), transform: 'rotate(4deg)' }} />
+        <ul className="cover absolute flex items-center bg-navy text-white" style={{ ...at(446, 764, 1134, 133), borderRadius: u(34), border: `${u(1.5)} solid rgb(255 255 255 / .12)` }}>
           {BAR.map(({ icon: Icon, text }, i) => (
             <li key={text[0]} className="relative flex h-full items-center" style={{ width: u(i === 2 ? 444 : 345), paddingLeft: u(i === 0 ? 45 : 50), gap: u(20) }}>
               {i > 0 && <span aria-hidden className="absolute left-0 bg-white/35" style={{ width: u(2), height: u(66) }} />}
@@ -81,7 +81,7 @@ export function ForProfessionals() {
                 </li>
               ))}
             </ul>
-            <Link to={ROUTES.signupProfessional} className="fx fx-sheen mt-8 flex h-15 items-center justify-center gap-3 rounded-full bg-lime text-lg font-extrabold text-navy sm:inline-flex sm:px-9">
+            <Link to={ROUTES.signupProfessional} className="pulse fx fx-sheen mt-8 flex h-15 items-center justify-center gap-3 rounded-full bg-lime text-lg font-extrabold text-navy sm:inline-flex sm:px-9">
               <Briefcase className="text-xl" /> Cadastrar meu negócio <ArrowRight />
             </Link>
             <p className="mt-3 text-center text-sm font-medium text-ink-muted sm:text-left">Cadastro gratuito, comissão só sobre vendas concluídas.</p>

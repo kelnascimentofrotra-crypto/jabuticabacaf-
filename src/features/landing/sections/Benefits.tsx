@@ -59,14 +59,14 @@ export function Benefits() {
             </li>
           ))}
         </ul>
-        <Link to={ROUTES.clientSearch} className="fx fx-sheen flex items-center justify-center rounded-full bg-lime font-extrabold text-navy shadow-[0_14px_30px_-14px_rgb(143_212_0)]" style={{ ...at(74, 733 - Y, 463, 87), ...fs(28), gap: u(22) }}>
+        <Link to={ROUTES.clientSearch} className="pulse fx fx-sheen flex items-center justify-center rounded-full bg-lime font-extrabold text-navy shadow-[0_14px_30px_-14px_rgb(143_212_0)]" style={{ ...at(74, 733 - Y, 463, 87), ...fs(28), gap: u(22) }}>
           <Search style={{ width: u(38), height: u(38) }} /> Buscar ofertas agora <ArrowRight style={{ width: u(30), height: u(30) }} />
         </Link>
         <p className="font-medium text-navy" style={{ ...at(142, 834 - Y), ...fs(17.5) }}>
           Sua próxima <span className="relative">economia<Swoosh className="absolute -left-[40%]" style={{ top: '100%', width: '160%', height: u(12) }} /></span> está a um clique!
         </p>
-        <div className="float absolute" style={{ ...at(1342, 190 - Y), transform: 'rotate(4deg)' }}><Badge scale="var(--u)" /></div>
-        <ul className="absolute flex items-center bg-navy text-white" style={{ ...at(912, 775 - Y, 702, 130), borderRadius: u(36), border: `${u(1.5)} solid rgb(8 123 255 / .35)` }}>
+        <div className="cover float absolute" style={{ ...at(1342, 190 - Y), transform: 'rotate(4deg)' }}><Badge scale="var(--u)" /></div>
+        <ul className="cover absolute flex items-center bg-navy text-white" style={{ ...at(912, 775 - Y, 702, 130), borderRadius: u(36), border: `${u(1.5)} solid rgb(8 123 255 / .35)` }}>
           {BAR.map(({ icon: Icon, text }, i) => (
             <li key={text[0]} className="relative flex h-full items-center" style={{ width: u(i === 0 ? 378 : 320), paddingLeft: u(i === 0 ? 52 : 40), gap: u(28) }}>
               {i > 0 && <span aria-hidden className="absolute left-0 bg-white/35" style={{ width: u(2), height: u(62) }} />}
@@ -99,7 +99,7 @@ export function Benefits() {
           ))}
         </ul>
         <div className="mob container-page mt-8 text-center sm:text-left">
-          <Link to={ROUTES.clientSearch} className="fx fx-sheen flex h-16 items-center justify-center gap-3 rounded-full bg-lime text-xl font-extrabold text-navy sm:inline-flex sm:px-10">
+          <Link to={ROUTES.clientSearch} className="pulse fx fx-sheen flex h-16 items-center justify-center gap-3 rounded-full bg-lime text-xl font-extrabold text-navy sm:inline-flex sm:px-10">
             <Search /> Buscar ofertas agora <ArrowRight />
           </Link>
           <p className="mt-3 text-sm font-medium text-navy">Sua próxima economia está a um clique!</p>

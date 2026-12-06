@@ -7,6 +7,7 @@ import { Swoosh } from '../components/Deco';
 import { SearchBarDesktop, SearchBarMobile } from '../components/SearchBar';
 import { OfferCard } from '../components/OfferCard';
 import { Waves } from '../components/Waves';
+import { ViewportImg } from '@/components/ui/ViewportImg';
 import { DESKTOP_QUERY, useMediaQuery } from '@/hooks/useMediaQuery';
 
 function HeroTitleTag({ as: Tag, ...rest }: { as: 'h1' | 'p' } & React.HTMLAttributes<HTMLElement>) {
@@ -27,10 +28,10 @@ function Pill({ big = false }: { big?: boolean }) {
 export function Hero() {
   const desktop = useMediaQuery(DESKTOP_QUERY);
   return (
-    <section aria-labelledby="hero-title" className="seq in relative bg-white">
+    <section aria-labelledby="hero-title" className="hero seq in relative bg-white">
       {/* Desktop */}
       <div className="stage hidden dk:block" style={{ height: u(941), marginTop: u(-105) }}>
-        <img src={art} alt="" aria-hidden width={2472} height={831} fetchPriority="high" decoding="async" className="stage-art" style={{ top: u(110) }} />
+        <ViewportImg only="desktop" src={art} alt="" aria-hidden width={2472} height={831} {...{ fetchpriority: "high" }} className="stage-art" style={{ top: u(110) }} />
         <div style={at(90, 183)}><Pill big /></div>
         <HeroTitleTag as={desktop ? 'h1' : 'p'} id={desktop ? 'hero-title' : undefined} className="font-extrabold whitespace-nowrap text-navy" style={{ ...at(98, 238), ...fs(99, 88), letterSpacing: '-0.02em' }}>
           Seu próximo<br />horário livre<br />
@@ -41,7 +42,7 @@ export function Hero() {
           Encontre serviços de beleza, bem-estar e muito mais com preços especiais, perto de você.
         </p>
         <SearchBarDesktop style={at(100, 637, 650, 72)} />
-        <OfferCard scale="var(--u)" className="float absolute" style={{ ...at(1280, 392, 352, 362), transform: 'rotate(-5deg)' }} />
+        <OfferCard scale="var(--u)" className="cover float absolute" style={{ ...at(1280, 392, 352, 362), transform: 'rotate(-5deg)' }} />
       </div>
 
       {/* Tablet / mobile */}
@@ -58,8 +59,8 @@ export function Hero() {
           </div>
           <div className="relative mx-auto w-full max-w-[440px]">
             <div aria-hidden className="absolute -right-10 top-8 bottom-10 w-[85%] rounded-[50%_0_0_50%] bg-gradient-to-br from-lime to-[var(--green-b)]" />
-            <img src={heroImg} alt="Mulher sorrindo enquanto usa o celular" width={543} height={882} decoding="async" className="relative ml-auto w-[82%] rounded-[36px] object-cover" />
-            <OfferCard scale={0.62} className="absolute -bottom-6 left-0 rotate-[-5deg]" style={{ width: 220 }} />
+            <ViewportImg only="mobile" src={heroImg} alt="Mulher sorrindo enquanto usa o celular" width={543} height={882} {...{ fetchpriority: "high" }} className="relative ml-auto w-[82%] rounded-[36px] object-cover" />
+            <OfferCard scale={0.62} className="float-solo absolute -bottom-6 left-0 rotate-[-5deg]" style={{ width: 220 }} />
           </div>
         </div>
         <Waves className="absolute inset-x-0 bottom-0 h-12" />

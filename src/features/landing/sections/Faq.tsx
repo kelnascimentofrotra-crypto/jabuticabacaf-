@@ -91,7 +91,7 @@ export function Faq() {
         <div className="relative" style={{ paddingTop: u(385), marginLeft: u(70), width: u(738) }}>
           <Accordion desktop />
         </div>
-        <div className="relative" style={{ marginTop: u(17), marginLeft: u(255), paddingBottom: u(36) }}>
+        <div className="cover relative" style={{ marginTop: u(17), marginLeft: u(255), paddingBottom: u(36) }}>
           <SupportBar desktop />
         </div>
       </div>
@@ -101,7 +101,7 @@ export function Faq() {
         <div className="mob container-page grid gap-10 md:grid-cols-[1.2fr_.8fr]">
           <div>
             <div className="flex items-center gap-3">
-              <img src={bubble} alt="" aria-hidden width={155} height={130} className="w-16" />
+              <img src={bubble} alt="" aria-hidden width={155} height={130} loading="lazy" decoding="async" className="w-16" />
               <p className="rounded-full px-4 py-2 text-sm font-semibold text-navy" style={{ background: 'color-mix(in srgb, #B7FF00 70%, white)' }}>Tire suas dúvidas</p>
             </div>
             <h2 className="mt-4 text-[2.8rem] leading-[.95] font-extrabold tracking-[-0.02em] text-navy sm:text-6xl">Perguntas <span className="tg">Frequentes</span></h2>

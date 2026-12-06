@@ -61,7 +61,7 @@ export function HowItWorks() {
             </li>
           ))}
         </ol>
-        <ul className="absolute flex items-center rounded-full bg-navy text-white" style={{ ...at(74, 781 - Y, 1198, 113) }}>
+        <ul className="cover absolute flex items-center rounded-full bg-navy text-white" style={{ ...at(74, 781 - Y, 1198, 113) }}>
           {HIGHLIGHTS.map(({ icon: Icon, title, text }, i) => (
             <li key={title} className="relative flex h-full items-center" style={{ width: i === 2 ? u(416) : u(391), paddingLeft: u(i === 0 ? 50 : 72), gap: u(22) }}>
               {i > 0 && <span aria-hidden className="absolute left-0 bg-white/40" style={{ width: u(2), height: u(50) }} />}

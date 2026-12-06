@@ -29,6 +29,7 @@ export function LandingPage() {
   }, []);
   return (
     <div id="topo" className="lp relative bg-white">
+      <div aria-hidden className="scroll-progress" />
       <Header />
       <main id="conteudo">
         <Hero />
