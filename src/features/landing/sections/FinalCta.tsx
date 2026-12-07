@@ -17,14 +17,14 @@ export function FinalCta() {
             <h2 id="cta-title" className="display text-[2.3rem] sm:text-5xl lg:text-6xl">
               Seu próximo horário livre <span className="text-lime">está esperando.</span>
             </h2>
-            <p className="mx-auto mt-5 max-w-xl text-lg text-white/75">Crie sua conta e encontre serviços com preços especiais perto de você.</p>
+            <p className="mx-auto mt-5 max-w-xl text-lg text-white/75">Explore ofertas perto de você sem precisar de conta. O cadastro é grátis e só é pedido na hora de reservar.</p>
             <div className="mt-9 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
-              <Button to={ROUTES.signup} size="lg" className="pulse" iconRight={<ArrowRight />}>Criar conta</Button>
-              <Button to={ROUTES.login} size="lg" variant="outline-light">Entrar</Button>
+              <Button to={ROUTES.signup} size="lg" className="pulse" iconRight={<ArrowRight />}>Criar conta grátis</Button>
+              <Button to={ROUTES.explore} size="lg" variant="outline-light">Encontrar oportunidades</Button>
             </div>
             <p className="mt-7 text-sm text-white/70">
               Tem um negócio?{' '}
-              <Link to={ROUTES.signupProfessional} className="font-bold text-lime underline-offset-4 hover:underline">
+              <Link to={ROUTES.signupProfessional} className="inline-block py-1 font-bold text-lime underline-offset-4 hover:underline">
                 Cadastre-se como profissional →
               </Link>
             </p>

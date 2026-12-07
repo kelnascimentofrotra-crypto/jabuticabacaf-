@@ -18,7 +18,8 @@ const GROUPS = [
     title: 'Conta',
     links: [
       { label: 'Entrar', to: ROUTES.login },
-      { label: 'Criar conta', to: ROUTES.signup },
+      { label: 'Encontrar oportunidades', to: ROUTES.explore },
+      { label: 'Criar conta grátis', to: ROUTES.signup },
       { label: 'Cadastrar meu negócio', to: ROUTES.signupProfessional },
     ],
   },
@@ -32,7 +33,7 @@ const GROUPS = [
 ] as const;
 
 export function Footer() {
-  const linkCls = 'text-[15px] text-white/70 transition-colors hover:text-lime';
+  const linkCls = 'inline-block py-1 text-[15px] text-white/70 transition-colors hover:text-lime';
   return (
     <footer className="relative bg-navy text-white">
       <div className="container-page grid gap-12 py-16 md:grid-cols-[1.3fr_2fr]">

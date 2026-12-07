@@ -24,7 +24,7 @@ export default function SignupPage() {
     >
       <p>
         {isPro
-          ? `O cadastro de parceiros é gratuito, com comissão de ${SITE.partnerCommission} somente sobre vendas concluídas.`
+          ? 'O cadastro de parceiros é totalmente gratuito. Cadastre seu negócio e comece a apresentar seus serviços e horários disponíveis na Vacancy.'
           : 'Com sua conta você encontra serviços em horários disponíveis, reserva e paga pela plataforma.'}
       </p>
       <p>O cadastro está em fase final de integração e será liberado em breve, começando por {SITE.launchCity}.</p>

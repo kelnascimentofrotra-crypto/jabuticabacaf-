@@ -84,8 +84,8 @@ export function Header() {
         <Link to={ROUTES.home} aria-label="Vacancy — página inicial" style={at(70, 6, undefined, 100)} className="block">
           <img src={logo} alt="Vacancy — Horários livres, serviços com desconto" width={375} height={105} className="h-full w-auto" />
         </Link>
-        <nav aria-label="Principal" style={at(598, 40)}>
-          <ul className="flex items-center" style={{ gap: u(29) }}>
+        <nav aria-label="Principal" style={at(536, 40)}>
+          <ul className="flex items-center" style={{ gap: u(26) }}>
             {NAV.map((n) => (
               <li key={n.id}>
                 <a
@@ -101,15 +101,15 @@ export function Header() {
             ))}
           </ul>
         </nav>
-        <Link to={ROUTES.clientSearch} aria-label="Buscar horários" style={at(1250, 38, 46, 46)} className="fx flex items-center justify-center rounded-full bg-navy/6 text-navy hover:bg-lime">
+        <Link to={ROUTES.explore} aria-label="Encontrar oportunidades" style={at(1186, 38, 46, 46)} className="fx flex items-center justify-center rounded-full bg-navy/6 text-navy hover:bg-lime">
           <Search style={{ width: u(24), height: u(24) }} />
         </Link>
-        <span aria-hidden style={at(1308, 46, 1.5, 32)} className="bg-navy/15" />
-        <Link to={ROUTES.login} style={{ ...at(1322, 38, 116, 48), ...fs(18.5), borderWidth: u(2) }} className="fx flex items-center justify-center rounded-full border-navy font-semibold text-navy hover:bg-navy hover:text-white">
+        <span aria-hidden style={at(1244, 46, 1.5, 32)} className="bg-navy/15" />
+        <Link to={ROUTES.login} style={{ ...at(1258, 38, 116, 48), ...fs(18.5), borderWidth: u(2) }} className="fx flex items-center justify-center rounded-full border-navy font-semibold text-navy hover:bg-navy hover:text-white">
           Entrar
         </Link>
-        <Link to={ROUTES.signup} style={{ ...at(1462, 38, 140, 48), ...fs(18.5) }} className="fx fx-sheen flex items-center justify-center rounded-full bg-lime font-bold text-navy shadow-[0_8px_20px_-10px_rgb(143_212_0)]">
-          Criar conta
+        <Link to={ROUTES.signup} style={{ ...at(1390, 38, 212, 48), ...fs(18.5) }} className="fx fx-sheen flex items-center justify-center rounded-full bg-lime font-bold whitespace-nowrap text-navy shadow-[0_8px_20px_-10px_rgb(143_212_0)]">
+          Criar conta grátis
         </Link>
       </div>
 
@@ -118,7 +118,7 @@ export function Header() {
         <Logo className="h-12 sm:h-14" />
         <div className="ml-auto hidden items-center gap-3 sm:flex">
           <Button to={ROUTES.login} variant="outline" size="sm">Entrar</Button>
-          <Button to={ROUTES.signup} size="sm">Criar conta</Button>
+          <Button to={ROUTES.signup} size="sm">Criar conta grátis</Button>
         </div>
         <button
           ref={toggleRef}

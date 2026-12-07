@@ -3,7 +3,6 @@ import art from '@/assets/art/profissionais.webp';
 import photo from '@/assets/images/profissional.webp';
 import { ArrowRight, Bolt, Briefcase, Calendar, ChartBars, Handshake, Shield, Store, Tag, Users } from '@/components/icons';
 import { ROUTES, SECTIONS } from '@/config/routes';
-import { SITE } from '@/config/site';
 import { at, fs, u } from '../stage';
 import { Dashes, Swoosh } from '../components/Deco';
 import { DashboardCard } from '../components/DashboardCard';
@@ -18,7 +17,7 @@ const FEATURES = [
 const BAR = [
   { icon: Handshake, text: ['Parceria que', 'faz a diferença'] },
   { icon: Shield, text: ['Pagamento seguro', 'pela plataforma'] },
-  { icon: Bolt, text: [`Comissão de ${SITE.partnerCommission} só sobre`, 'vendas concluídas'] },
+  { icon: Bolt, text: ['Cadastro e publicação', 'de horários gratuitos'] },
 ];
 const pale = 'color-mix(in srgb, #B7FF00 22%, white)';
 
@@ -52,7 +51,7 @@ export function ForProfessionals() {
           <Briefcase style={{ width: u(30), height: u(30) }} /> Cadastrar meu negócio <ArrowRight style={{ width: u(26), height: u(26) }} />
         </Link>
         <p className="text-center font-medium text-ink-muted" style={{ ...at(40, 727, 496), ...fs(16.5) }}>
-          Cadastro <span className="relative">gratuito<Swoosh className="absolute left-0" style={{ top: '100%', width: '100%', height: u(10) }} /></span>, comissão só sobre vendas concluídas.
+          Cadastro <span className="relative">gratuito<Swoosh className="absolute left-0" style={{ top: '100%', width: '100%', height: u(10) }} /></span> para profissionais e estabelecimentos.
         </p>
         <DashboardCard scale="var(--u)" className="cover float absolute" style={{ ...at(1220, 160, 378, 388), transform: 'rotate(4deg)' }} />
         <ul className="cover absolute flex items-center bg-navy text-white" style={{ ...at(446, 764, 1134, 133), borderRadius: u(34), border: `${u(1.5)} solid rgb(255 255 255 / .12)` }}>
@@ -84,7 +83,7 @@ export function ForProfessionals() {
             <Link to={ROUTES.signupProfessional} className="pulse fx fx-sheen mt-8 flex h-15 items-center justify-center gap-3 rounded-full bg-lime text-lg font-extrabold text-navy sm:inline-flex sm:px-9">
               <Briefcase className="text-xl" /> Cadastrar meu negócio <ArrowRight />
             </Link>
-            <p className="mt-3 text-center text-sm font-medium text-ink-muted sm:text-left">Cadastro gratuito, comissão só sobre vendas concluídas.</p>
+            <p className="mt-3 text-center text-sm font-medium text-ink-muted sm:text-left">Cadastro gratuito para profissionais e estabelecimentos.</p>
           </div>
           <div className="relative mx-auto w-full max-w-[420px] pb-10">
             <div aria-hidden className="absolute inset-x-6 bottom-10 top-10 rounded-[48%_52%_40%_60%] bg-gradient-to-br from-lime to-[var(--green-b)]" />

@@ -123,7 +123,7 @@ function Panel({ shown, onClose, active, subOpen, setSubOpen }: { shown: boolean
                       <ul className="grid grid-cols-2 gap-2 px-2 pt-1 pb-3">
                         {CATEGORIES.map((c, j) => (
                           <li key={c.slug} style={{ '--j': j } as React.CSSProperties} className="mm-subitem">
-                            <Link to={`${ROUTES.clientSearch}?categoria=${c.slug}`} onClick={onClose} className="fx flex items-center gap-3 rounded-2xl bg-snow p-2 pr-3 text-[15px] font-semibold text-navy">
+                            <Link to={`${ROUTES.explore}?categoria=${c.slug}`} onClick={onClose} className="fx flex items-center gap-3 rounded-2xl bg-snow p-2 pr-3 text-[15px] font-semibold text-navy">
                               <img src={c.image} alt="" width={36} height={36} loading="lazy" decoding="async" className="size-9 rounded-xl object-cover" />
                               {c.name}
                             </Link>
@@ -141,7 +141,7 @@ function Panel({ shown, onClose, active, subOpen, setSubOpen }: { shown: boolean
 
       <div className="mm-cta grid gap-3">
         <Link to={ROUTES.signup} onClick={onClose} className="fx fx-sheen flex h-[68px] items-center justify-center gap-4 rounded-[26px] bg-lime text-[22px] font-extrabold text-navy shadow-[0_14px_30px_-14px_rgb(143_212_0)]">
-          <ArrowRight className="mm-arrow size-7" /> Criar conta
+          <ArrowRight className="mm-arrow size-7" /> Criar conta grátis
         </Link>
         <Link to={ROUTES.login} onClick={onClose} className="fx flex h-14 items-center justify-center rounded-[22px] border-2 border-white/70 bg-white/10 text-lg font-bold text-white">
           Já tenho conta — Entrar

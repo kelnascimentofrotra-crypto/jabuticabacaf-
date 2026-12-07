@@ -21,7 +21,7 @@ export function Categories() {
           O que você está<br /><span className="italic" style={{ color: 'color-mix(in srgb, #071B45 82%, #087BFF)' }}>procurando?</span>
         </h2>
         <p className="font-medium text-ink-muted" style={{ ...at(74, 386 - Y), ...fs(24.5) }}>Encontre serviços e aproveite horários com preços especiais.</p>
-        <Link to={ROUTES.clientSearch} className="group flex items-center font-bold whitespace-nowrap text-forest transition-colors hover:text-navy" style={{ ...at(1336, 302 - Y), ...fs(21.5), gap: u(14), right: u(72), left: 'auto', justifyContent: 'space-between', minWidth: u(264), paddingBottom: u(6), borderBottom: `${u(3)} solid #B7FF00` }}>
+        <Link to={ROUTES.explore} className="group flex items-center font-bold whitespace-nowrap text-forest transition-colors hover:text-navy" style={{ ...at(1336, 302 - Y), ...fs(21.5), gap: u(14), right: u(72), left: 'auto', justifyContent: 'space-between', minWidth: u(264), paddingBottom: u(6), borderBottom: `${u(3)} solid #B7FF00` }}>
           Ver todas as categorias <ArrowRight className="transition-transform group-hover:translate-x-1" style={{ width: u(24), height: u(24) }} />
         </Link>
         <ul>
@@ -48,7 +48,7 @@ export function Categories() {
           ))}
         </ul>
         <div className="mob container-page mt-6">
-          <Link to={ROUTES.clientSearch} className="inline-flex items-center gap-2 border-b-[3px] border-lime pb-1 font-bold text-forest">
+          <Link to={ROUTES.explore} className="inline-flex items-center gap-2 border-b-[3px] border-lime pb-1 font-bold text-forest">
             Ver todas as categorias <ArrowRight />
           </Link>
         </div>
@@ -60,7 +60,7 @@ export function Categories() {
 function CategoryCard({ c, desktop = false }: { c: (typeof CATEGORIES)[number]; desktop?: boolean }) {
   return (
     <Link
-      to={`${ROUTES.clientSearch}?categoria=${c.slug}`}
+      to={`${ROUTES.explore}?categoria=${c.slug}`}
       className="soft fx-card group flex h-full flex-col overflow-hidden bg-white"
       style={{ borderRadius: desktop ? u(18) : 20 }}
     >

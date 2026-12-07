@@ -39,10 +39,13 @@ src/
 | Área | Rota | Status |
 |---|---|---|
 | Landing pública | `/` | Implementada |
+| Exploração pública (sem login) | `/explorar` | Implementada (sem ofertas reais ainda) |
 | Painel do cliente | `/cliente/*` | Protegida por `RequireAuth`, aguardando auth |
 | Painel do profissional | `/profissional/*` | Protegida por `RequireAuth`, aguardando auth |
 
-A landing não contém ofertas reais, checkout ou agendamento. A busca do hero e os cards de categoria levam a `/cliente/buscar`, que exige login.
+A landing não contém ofertas reais, checkout ou agendamento. A busca do hero, os cards de categoria e o menu levam a `/explorar`, **pública e sem login** (`/cliente/buscar` redireciona para lá). Login/cadastro só serão exigidos ao confirmar uma reserva — ver `docs/arquitetura-reserva.md`.
+
+Cronograma e regras de fase: `docs/roadmap.md`.
 
 ## Paleta
 `#071B45` navy · `#063B35` forest · `#B7FF00` lime · `#087BFF` electric · `#F8FAF5` snow

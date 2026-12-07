@@ -59,7 +59,7 @@ export function Benefits() {
             </li>
           ))}
         </ul>
-        <Link to={ROUTES.clientSearch} className="pulse fx fx-sheen flex items-center justify-center rounded-full bg-lime font-extrabold text-navy shadow-[0_14px_30px_-14px_rgb(143_212_0)]" style={{ ...at(74, 733 - Y, 463, 87), ...fs(28), gap: u(22) }}>
+        <Link to={ROUTES.explore} className="pulse fx fx-sheen flex items-center justify-center rounded-full bg-lime font-extrabold text-navy shadow-[0_14px_30px_-14px_rgb(143_212_0)]" style={{ ...at(74, 733 - Y, 463, 87), ...fs(28), gap: u(22) }}>
           <Search style={{ width: u(38), height: u(38) }} /> Buscar ofertas agora <ArrowRight style={{ width: u(30), height: u(30) }} />
         </Link>
         <p className="font-medium text-navy" style={{ ...at(142, 834 - Y), ...fs(17.5) }}>
@@ -99,7 +99,7 @@ export function Benefits() {
           ))}
         </ul>
         <div className="mob container-page mt-8 text-center sm:text-left">
-          <Link to={ROUTES.clientSearch} className="pulse fx fx-sheen flex h-16 items-center justify-center gap-3 rounded-full bg-lime text-xl font-extrabold text-navy sm:inline-flex sm:px-10">
+          <Link to={ROUTES.explore} className="pulse fx fx-sheen flex h-16 items-center justify-center gap-3 rounded-full bg-lime text-xl font-extrabold text-navy sm:inline-flex sm:px-10">
             <Search /> Buscar ofertas agora <ArrowRight />
           </Link>
           <p className="mt-3 text-sm font-medium text-navy">Sua próxima economia está a um clique!</p>

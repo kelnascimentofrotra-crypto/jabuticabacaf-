@@ -11,7 +11,7 @@ export function DashboardCard({ style, className = '', scale = 1 }: { style?: CS
         <p className="flex items-center font-semibold text-navy" style={{ fontSize: s(22), gap: s(12) }}>
           <ChartBars style={{ width: s(28), height: s(28) }} /> Seu painel
         </p>
-        <span className="rounded-full bg-navy/6 font-bold uppercase text-ink-muted" style={{ fontSize: s(12), padding: `${s(4)} ${s(10)}` }}>Exemplo</span>
+        <span className="rounded-full bg-navy/6 font-bold uppercase text-ink-muted" style={{ fontSize: `max(10.5px, ${s(12)})`, padding: `${s(4)} ${s(10)}` }}>Exemplo</span>
       </div>
       <p className="font-extrabold tracking-tight text-navy" style={{ fontSize: s(44), marginTop: s(22), lineHeight: 1 }}><CountUp value={4320.5} decimals={2} prefix="R$ " /></p>
       <p className="flex items-center font-semibold text-[var(--green-b)]" style={{ fontSize: s(20), marginTop: s(10), gap: s(6) }}>
